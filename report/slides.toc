@@ -1,0 +1,10 @@
+\beamer@sectionintoc {1}{Dataset}{3}{0}{1}
+\beamer@sectionintoc {2}{Motivation}{6}{0}{2}
+\beamer@sectionintoc {3}{Methodology}{8}{0}{3}
+\beamer@sectionintoc {4}{Principal Component Analysis}{10}{0}{4}
+\beamer@sectionintoc {5}{Clustering}{13}{0}{5}
+\beamer@sectionintoc {6}{Evaluation Metrics}{17}{0}{6}
+\beamer@sectionintoc {7}{Results — Clustering}{19}{0}{7}
+\beamer@sectionintoc {8}{Results — Supervised MLP}{21}{0}{8}
+\beamer@sectionintoc {9}{Discussion}{26}{0}{9}
+\beamer@sectionintoc {10}{Conclusions}{28}{0}{10}

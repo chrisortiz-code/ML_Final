@@ -1,0 +1,602 @@
+%% ============================================================
+%% COSC 3P96 – Project 5 Presentation
+%% Clustering and Dimensionality Reduction of Facial Data
+%% ============================================================
+
+\documentclass[aspectratio=169, 12pt]{beamer}
+
+% ── Theme base ────────────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% ── Custom colour palette ─────────────────────────────────────
+% Brock University red + complementary neutrals
+\definecolor{BrockRed}{HTML}{C8102E}
+\definecolor{BrockDark}{HTML}{1A1A2E}
+\definecolor{BrockGrey}{HTML}{4A4A4A}
+\definecolor{BrockLight}{HTML}{F5F5F5}
+\definecolor{AccentBlue}{HTML}{2E86AB}
+
+\setbeamercolor{palette primary}   {bg=BrockRed,   fg=white}
+\setbeamercolor{palette secondary} {bg=BrockDark,  fg=white}
+\setbeamercolor{palette tertiary}  {bg=BrockRed!80,fg=white}
+\setbeamercolor{palette quaternary}{bg=BrockDark,  fg=white}
+\setbeamercolor{structure}         {fg=BrockRed}
+\setbeamercolor{frametitle}        {bg=BrockDark, fg=white}
+\setbeamercolor{title}             {bg=BrockRed,  fg=white}
+\setbeamercolor{block title}       {bg=BrockRed,  fg=white}
+\setbeamercolor{block body}        {bg=BrockLight, fg=BrockDark}
+\setbeamercolor{block title alerted}{bg=BrockDark, fg=white}
+\setbeamercolor{alerted text}      {fg=BrockRed}
+\setbeamercolor{itemize item}      {fg=BrockRed}
+\setbeamercolor{itemize subitem}   {fg=BrockGrey}
+\setbeamercolor{section in toc}    {fg=BrockDark}
+
+% ── Fonts ─────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\setbeamerfont{title}{size=\large, series=\bfseries}
+\setbeamerfont{frametitle}{size=\normalsize, series=\bfseries}
+\setbeamerfont{block title}{size=\small, series=\bfseries}
+\setbeamerfont{caption}{size=\tiny}
+
+% ── Mathematics ───────────────────────────────────────────────
+\usepackage{amsmath, amssymb, amsthm, mathtools, bm}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\X}{\mathbf{X}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+% ── Figures ───────────────────────────────────────────────────
+\usepackage{graphicx}
+% Search paths: works whether pdflatex runs from report/ or project root
+\graphicspath{
+  {../outputs/}{../outputs/pca_pipeline/}%   compile from report/
+  {outputs/}{outputs/pca_pipeline/}%          compile from project root
+}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% ── Tables ────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+
+% ── TikZ / diagrams ───────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, fit}
+
+% ── Algorithms ────────────────────────────────────────────────
+\usepackage[ruled, linesnumbered, vlined]{algorithm2e}
+
+% ── Code listings ─────────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{BrockLight},
+    keywordstyle=\color{BrockRed}\bfseries,
+    commentstyle=\color{BrockGrey},
+    stringstyle=\color{AccentBlue},
+    language=Python,
+    numbers=none
+}
+
+% ── Beamer layout tweaks ──────────────────────────────────────
+\setbeamertemplate{navigation symbols}{}        % no nav icons
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}[triangle]
+\setbeamersize{text margin left=0.5cm, text margin right=0.5cm}
+
+% Progress footline (slide n / N)
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.25\paperwidth, ht=2.5ex, dp=1ex, center]{palette primary}%
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.50\paperwidth, ht=2.5ex, dp=1ex, center]{palette secondary}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth, ht=2.5ex, dp=1ex, right]{palette primary}%
+      \usebeamerfont{date in head/foot}
+      \insertframenumber{} / \inserttotalframenumber\hspace{1em}
+    \end{beamercolorbox}%
+  }%
+}
+
+% Section divider slides
+\AtBeginSection[]{%
+  \begin{frame}[plain]
+    \vfill
+    \centering
+    \begin{beamercolorbox}[sep=12pt, center, rounded=true, shadow=true]{title}
+      \usebeamerfont{title}\insertsectionhead
+    \end{beamercolorbox}
+    \vfill
+  \end{frame}
+}
+
+% ── Convenience macros ────────────────────────────────────────
+\newcommand{\todo}[1]{\textcolor{BrockRed}{\textbf{[TODO: #1]}}}
+\newcommand{\placeholder}[1]{%
+  \begin{center}
+    \fcolorbox{BrockRed}{BrockLight}{%
+      \parbox{0.8\textwidth}{\centering\color{BrockGrey}\small #1}%
+    }
+  \end{center}}
+
+% ── Title block ───────────────────────────────────────────────
+\title[PCA, Clustering \& Dimensionality Reduction]{%
+  Clustering and Dimensionality Reduction\\of Facial Data}
+\subtitle{COSC 3P96 — Machine Learning Project 5}
+\author[Author]{Author Name(s)}
+\institute[Brock University]{Department of Computer Science \\ Brock University}
+\date{March 2026}
+
+% ═════════════════════════════════════════════════════════════
+\begin{document}
+
+% ── Title slide ───────────────────────────────────────────────
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ── Outline ───────────────────────────────────────────────────
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Dataset}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{CelebA Dataset}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{itemize}
+      \item \textbf{Scale:} 202,599 celebrity face images
+      \item \textbf{Attributes:} 40 binary labels per image\\
+            (Male, Smiling, Young, Attractive, \ldots)
+      \item \textbf{Resolution:} 218$\times$178 RGB
+    \end{itemize}
+    \bigskip
+    \begin{block}{Preprocessing}
+      \begin{enumerate}
+        \item Resize to $32 \times 32$ (RGB)
+        \item Flatten $\rightarrow$ $(N,\,3072)$ pixel vectors
+        \item Zero-mean normalise per feature
+        \item Working subset: $N = 5{,}000$ images
+      \end{enumerate}
+    \end{block}
+
+    \column{0.42\textwidth}
+    \placeholder{Sample face grid \\ \texttt{outputs/sample\_grid.png}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Dataset Bias in CelebA}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{alertblock}{Labelling is subjective and skewed}
+      \begin{itemize}
+        \item Attributes are \textbf{crowd-sourced annotations}, not
+              self-identified — ``Male'' encodes perceived appearance,
+              not gender identity
+        \item ``Attractive'' reflects a narrow, culturally specific
+              standard embedded in the annotator pool
+        \item Skewed class prevalence: some attributes appear in
+              $>$80\% of images, others $<$10\%
+        \item These biases propagate directly into cluster semantics
+              and supervised predictions
+      \end{itemize}
+    \end{alertblock}
+
+    \column{0.45\textwidth}
+    \includegraphics[width=\textwidth]{celeba_attr_prevalence.png}
+    \begin{center}
+      \small Attribute prevalence across the dataset
+    \end{center}
+  \end{columns}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Motivation}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{Why Dimensionality Reduction?}
+  \begin{itemize}
+    \item Raw images: $32 \times 32 \times 3 = 3{,}072$ dimensions —
+          high-dimensional, noisy, and heavily redundant
+    \item \textbf{Curse of dimensionality:} distance measures become
+          uninformative; clustering degrades; training is expensive
+    \item PCA projects onto the directions of maximum variance,
+          discarding noise while retaining structure
+    \item Compression level $k$ is the key free parameter —
+          both analyses sweep $k$ to understand the accuracy/efficiency trade-off
+  \end{itemize}
+  \bigskip
+  \begin{block}{Central question}
+    How much can we compress a face image before we lose the information
+    that matters — for both unsupervised structure and supervised prediction?
+  \end{block}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Methodology}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{Methodology — One Dataset, Two Analyses}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Unsupervised — Clustering}
+      Applied to PCA-reduced features ($k=50$ fixed)
+      \begin{itemize}
+        \item \textbf{K-Means:} sweep $K \in \{2,\ldots,12\}$;
+              select via elbow + silhouette
+        \item \textbf{Hierarchical:} Ward linkage, dendrogram on
+              $N=300$ sub-sample
+        \item \textbf{t-SNE:} 2-D embedding for visual inspection
+        \item Evaluate with silhouette, Davies-Bouldin,
+              ARI/NMI vs.\ CelebA attributes
+      \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{block}{Supervised — MLP}
+      PCA features $\to$ NumPy MLP $\to$ predict \textit{Smiling}
+      \begin{itemize}
+        \item 2 hidden layers, 256 units, ReLU, He init
+        \item Sweep $k \in \{0, 25, 50, 100, 200, 500\}$
+        \item $k=0$: raw pixel baseline (3072 dims)
+        \item Evaluate accuracy, F1, AUC-ROC, train time
+      \end{itemize}
+    \end{block}
+  \end{columns}
+
+  \bigskip
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners, fill=BrockLight,
+                  align=center, font=\small, inner sep=5pt,
+                  minimum height=0.65cm},
+      arr/.style={-{Stealth}, thick, color=BrockDark}
+    ]
+    \node[box] (raw) {CelebA $(N,3072)$};
+    \node[box, right=1cm of raw] (pca) {PCA — $k$ components};
+    \node[box, above right=0.3cm and 1cm of pca, fill=BrockRed!10]
+          (clust) {KMeans $\cdot$ Hierarchical $\cdot$ t-SNE};
+    \node[box, below right=0.3cm and 1cm of pca, fill=AccentBlue!10]
+          (mlp)   {NumPy MLP};
+
+    \draw[arr] (raw) -- (pca);
+    \draw[arr] (pca.east) -- ++(0.4,0) |- (clust.west);
+    \draw[arr] (pca.east) -- ++(0.4,0) |- (mlp.west);
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Principal Component Analysis}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{PCA — Compression Sweep}
+  PCA finds an orthonormal basis maximising explained variance:
+  \[
+    \X \approx \X_k = \mathbf{U}_k \mathbf{U}_k^\top \X,
+    \qquad \mathbf{U}_k \in \R^{d \times k}
+  \]
+  Sweep $k \in \{10, 25, 50, 100, 200\}$; fix $k=50$ (target $\geq 90\%$
+  explained variance) for clustering experiments.
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \placeholder{Scree plot \\ \texttt{outputs/pca\_pipeline/scree.png}}
+    \column{0.48\textwidth}
+    \placeholder{Cumulative variance \\ \texttt{outputs/pca\_pipeline/cumvar.png}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{PCA — Reconstructions}
+  \placeholder{Reconstruction grid at $k \in \{10,25,50,100,200\}$ \\
+    \texttt{outputs/pca\_pipeline/reconstructions.png}}
+  \begin{block}{Key observation}
+    \todo{Fill after run — note where perceptual quality saturates}
+  \end{block}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Clustering}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{K-Means Clustering}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \textbf{Objective:} minimise within-cluster inertia
+    \[
+      \mathcal{L} = \sum_{i=1}^{K} \sum_{\mathbf{x} \in C_i}
+      \norm{\mathbf{x} - \boldsymbol{\mu}_i}^2
+    \]
+    \begin{itemize}
+      \item Random init; Lloyd's algorithm
+      \item Sweep $K \in \{2, \ldots, 12\}$
+      \item Select $K$ via \textbf{elbow} (inertia) +
+            \textbf{silhouette} score
+    \end{itemize}
+
+    \column{0.45\textwidth}
+    \placeholder{Elbow + silhouette \\ \texttt{outputs/pca\_pipeline/elbow.png}}
+  \end{columns}
+  \bigskip
+  \placeholder{Cluster assignment grid / representative images}
+\end{frame}
+
+\begin{frame}{Hierarchical Clustering}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Agglomerative (bottom-up) with \textbf{Ward linkage}
+      \item Ward merges the pair that minimises the
+            increase in total within-cluster variance
+      \item Sub-sample $N = 300$ for tractable dendrogram
+      \item Cut at height matching best $K$ from K-Means
+    \end{itemize}
+    \bigskip
+    \begin{block}{Linkage comparison}
+      \todo{Single / complete / average vs.\ Ward — which separates clusters best?}
+    \end{block}
+
+    \column{0.45\textwidth}
+    \placeholder{Dendrogram \\ \texttt{outputs/pca\_pipeline/dendrogram.png}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{t-SNE Visualisation}
+  \begin{itemize}
+    \item Non-linear 2-D embedding that preserves \emph{local} neighbourhood structure
+    \item Minimises $\mathrm{KL}(P \| Q)$: Gaussian similarities in high-$d$,
+          Student-$t$ in low-$d$ (heavy tails eliminate the crowding problem)
+    \item Applied to PCA-50 features; perplexity sweep $\in \{5, 15, 30, 50\}$
+  \end{itemize}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \placeholder{t-SNE coloured by K-Means cluster \\ \texttt{outputs/pca\_pipeline/tsne\_clusters.png}}
+    \column{0.48\textwidth}
+    \placeholder{t-SNE coloured by attribute \\ \texttt{outputs/pca\_pipeline/tsne\_attr.png}}
+  \end{columns}
+  \bigskip
+  \begin{center}
+    \href{run:../outputs/celeba_tsne.html}{%
+      \beamerbutton{Open interactive t-SNE explorer (celeba\_tsne.html)}}
+  \end{center}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Evaluation Metrics}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{Evaluation Metrics}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Intrinsic — clustering only}
+      \begin{description}[leftmargin=0pt]
+        \item[Silhouette] $\frac{b-a}{\max(a,b)}$;\ range $[-1,1]$,\ higher better
+        \item[Davies-Bouldin] within/between scatter ratio;\ lower better
+        \item[Inertia] total within-cluster SS (elbow criterion)
+      \end{description}
+    \end{block}
+    \bigskip
+    \begin{block}{Extrinsic — vs.\ CelebA attributes}
+      \begin{description}[leftmargin=0pt]
+        \item[ARI] Adjusted Rand Index; chance-corrected; $[-1,1]$
+        \item[NMI] Normalized Mutual Information; $[0,1]$
+      \end{description}
+      Attributes: \textit{Male}, \textit{Smiling}, \textit{Young}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{block}{Supervised — MLP}
+      \begin{description}[leftmargin=0pt]
+        \item[Accuracy / F1] standard classification metrics
+        \item[AUC-ROC] trapezoidal; threshold-free
+        \item[Time/epoch] wall-clock speedup vs.\ raw baseline
+      \end{description}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Results — Clustering}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{Clustering Results}
+  \begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{ccccccc}
+      \toprule
+      \textbf{PCA $k$} & \textbf{KMeans $K$} & \textbf{Silhouette} &
+      \textbf{DB} & \textbf{ARI (Male)} & \textbf{ARI (Smiling)} & \textbf{NMI (Male)} \\
+      \midrule
+      10  & TBD & — & — & — & — & — \\
+      50  & TBD & — & — & — & — & — \\
+      100 & TBD & — & — & — & — & — \\
+      200 & TBD & — & — & — & — & — \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{block}{Key question}
+    Is there a $k$ where PCA removes noise \emph{before} it removes
+    discriminative signal — giving better clusters than raw pixels \emph{or}
+    maximal compression?
+  \end{block}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Results — Supervised MLP}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{MLP — Architecture}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item \textbf{Input:} $k$-dimensional PCA features
+            ($k=0$: raw 3072-dim pixels)
+      \item \textbf{Hidden:} $256 \to 256$, ReLU, He init
+      \item \textbf{Output:} 1 unit, Sigmoid
+      \item \textbf{Loss:} Binary Cross-Entropy
+      \item \textbf{Target:} \textit{Smiling}
+    \end{itemize}
+    \bigskip
+    \begin{block}{Splits}
+      10,000 train \quad 2,000 val \quad 2,000 test
+    \end{block}
+
+    \column{0.45\textwidth}
+    \begin{tikzpicture}[
+        node distance=0.5cm,
+        layer/.style={draw, rounded corners, fill=BrockLight,
+                      text width=2.5cm, align=center, font=\scriptsize,
+                      inner sep=3pt, minimum height=0.6cm}
+      ]
+      \node[layer] (inp)  {Input ($k$ dims)};
+      \node[layer, below=of inp] (h1) {FC 256 + ReLU};
+      \node[layer, below=of h1]  (h2) {FC 256 + ReLU};
+      \node[layer, below=of h2]  (out){FC 1 + Sigmoid};
+      \draw[-{Stealth}] (inp) -- (h1);
+      \draw[-{Stealth}] (h1)  -- (h2);
+      \draw[-{Stealth}] (h2)  -- (out);
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{MLP — Accuracy–Compression Trade-off}
+  \begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{cccccc}
+      \toprule
+      \textbf{$k$} & \textbf{Input dim} & \textbf{Accuracy} &
+      \textbf{F1} & \textbf{AUC-ROC} & \textbf{Time/epoch} \\
+      \midrule
+      0 (raw) & 3072 & — & — & — & — \\
+      25      & 25   & — & — & — & — \\
+      50      & 50   & — & — & — & — \\
+      100     & 100  & — & — & — & — \\
+      200     & 200  & — & — & — & — \\
+      500     & 500  & — & — & — & — \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \placeholder{Accuracy / F1 / AUC-ROC vs.\ $k$ curve \\
+    \texttt{outputs/mlp\_accuracy\_vs\_k.png}}
+\end{frame}
+
+\begin{frame}{MLP — Convergence Curves}
+  \placeholder{Loss + val-accuracy curves per $k$ condition \\
+    \texttt{outputs/notebook/mlp\_convergence.png}}
+  \begin{block}{Observation}
+    Does lower $k$ converge faster (fewer epochs to plateau)?
+    Does the raw-pixel baseline ($k=0$) overfit more than compressed conditions?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Accuracy–Efficiency Trade-off}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Training time $\propto$ input dimension $k$
+      \item Raw pixels ($k=0$, dim $= 3{,}072$) are the most expensive baseline
+      \item \textbf{Speedup factor:} $t(k{=}0)\,/\,t(k)$
+      \item \textbf{Accuracy retained:} $\mathrm{Acc}(k)\,/\,\mathrm{Acc}(k{=}0)$
+      \item \textbf{Efficiency score:} accuracy retained $\div$ relative cost
+      \item Pareto-optimal $k$ maximises accuracy \emph{and} minimises time
+    \end{itemize}
+    \begin{alertblock}{Key question}
+      Which $k$ gives the best accuracy \emph{per unit of training cost}?
+    \end{alertblock}
+
+    \column{0.45\textwidth}
+    \placeholder{Accuracy vs.\ training time scatter\\
+      (each point = one $k$; top-left = Pareto-optimal)\\
+      \texttt{outputs/notebook/pareto.png}}
+  \end{columns}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Discussion}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{Does PCA Capture the Same Structure in Both Analyses?}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item $k$ is the shared free parameter in both experiments
+      \item Plot silhouette score and test accuracy on the same axis
+      \item \textbf{If optimal $k$ coincides:} PCA finds geometry
+            that is meaningful for both clustering and classification
+      \item \textbf{If they diverge:} the structure that separates
+            clusters is not the same as the structure that predicts
+            facial attributes
+    \end{itemize}
+
+    \column{0.45\textwidth}
+    \placeholder{Dual y-axis:\\
+      silhouette (left) vs.\ test accuracy (right)\\
+      x-axis: $k$\\
+      \texttt{outputs/cross\_k.png}}
+  \end{columns}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────
+\section{Conclusions}
+% ─────────────────────────────────────────────────────────────
+
+\begin{frame}{Conclusions}
+  \begin{block}{Unsupervised clustering}
+    \begin{itemize}
+      \item PCA at $k = $ \todo{X} captures $\geq 90\%$ variance
+      \item K-Means ($K = $ \todo{X}) and hierarchical clustering recover
+            \todo{describe cluster semantics}
+      \item t-SNE confirms geometric coherence;
+            ARI(Male) $= $ \todo{X}, NMI(Male) $= $ \todo{X}
+      \item Dataset bias visible in cluster composition — labels
+            reflect annotator perception, not ground truth
+    \end{itemize}
+  \end{block}
+  \begin{block}{Supervised MLP}
+    \begin{itemize}
+      \item Peak accuracy at $k = $ \todo{X}: \todo{X}\%
+            — PCA regularises at intermediate compression
+      \item Raw pixels ($k = 0$): \todo{X}\%;\quad $k = 500$: \todo{X}\%
+      \item Training speedup at best $k$: $\times$\todo{X} vs.\ baseline
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Future Directions}
+  \begin{itemize}
+    \item Replace linear PCA with a variational autoencoder (nonlinear manifold)
+    \item UMAP as an alternative for both compression and visualisation
+    \item Multi-attribute prediction beyond \textit{Smiling}
+    \item Kernel PCA for nonlinear feature extraction
+    \item Use bias-aware evaluation splits to separate demographic groups
+  \end{itemize}
+\end{frame}
+
+% ── References ────────────────────────────────────────────────
+\begin{frame}[allowframebreaks]{References}
+  \bibliographystyle{plainnat}
+  \bibliography{references}
+\end{frame}
+
+\end{document}

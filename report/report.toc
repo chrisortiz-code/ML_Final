@@ -1,0 +1,32 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Dataset}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Preprocessing Pipeline}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Exploratory Data Analysis}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Mathematical Definition}{4}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Implementation}{4}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Trade-offs and Limitations}{4}{subsubsection.2.3.2}%
+\contentsline {section}{\numberline {3}Part I — Unsupervised Learning}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}K-Means Clustering}{5}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Algorithm}{5}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Choosing $k$}{6}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Clustered Results}{6}{subsubsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.2}Hierarchical Clustering}{7}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Linkage Methods}{7}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Dendrogram Analysis}{7}{subsubsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.3}t-SNE Visualisation}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Visual Evaluation}{7}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Results and Discussion — Part I}{7}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Part II — PCA as a Preprocessing Stage for Supervised Learning}{7}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Motivation}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Methodology}{8}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}MLP Architecture (NumPy, from Scratch)}{8}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Experimental Design}{8}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Evaluation Metrics}{8}{subsubsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.3}Results}{8}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Accuracy--Compression Trade-off Curve}{8}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Convergence Analysis}{8}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Accuracy--Efficiency Trade-off}{8}{subsubsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.4}Discussion and Conclusions — Part II}{8}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Overall Conclusions}{8}{section.5}%
+\contentsline {section}{\numberline {A}Additional Figures}{8}{appendix.A}%
+\contentsline {section}{\numberline {B}Hyperparameter Tables}{8}{appendix.B}%

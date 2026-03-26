@@ -1,0 +1,499 @@
+%% ============================================================
+%% COSC 3P96 – Project 5: Clustering and Dimensionality Reduction
+%% CelebA Dataset — PCA, K-Means, t-SNE, and Supervised Extension
+%% ============================================================
+
+\documentclass[12pt, letterpaper]{article}
+
+% ── Core typography & layout ──────────────────────────────────
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Mathematics ───────────────────────────────────────────────
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}          % bold math symbols  \bm{}
+\usepackage{bbm}         % blackboard bold    \mathbbm{}
+
+% ── Algorithms & pseudocode ───────────────────────────────────
+\usepackage[ruled, linesnumbered, vlined]{algorithm2e}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+
+% ── Figures & plotting ────────────────────────────────────────
+\usepackage{graphicx}
+% Search paths: works whether pdflatex runs from report/ or project root
+\graphicspath{
+  {../outputs/}{../outputs/pca_pipeline/}%   compile from report/
+  {outputs/}{outputs/pca_pipeline/}%          compile from project root
+}
+\usepackage{float}
+\usepackage{subcaption}   % subfigure / subtable
+\usepackage{wrapfig}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc, fit, decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% ── Tables ────────────────────────────────────────────────────
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{makecell}
+
+% ── Code listings ─────────────────────────────────────────────
+\usepackage{listings}
+\usepackage{minted}       % syntax-highlighted code (requires --shell-escape)
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    language=Python
+}
+
+% ── References & links ────────────────────────────────────────
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=teal, urlcolor=purple]{hyperref}
+\usepackage[capitalize, nameinlink]{cleveref}
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+
+% ── Miscellaneous utilities ───────────────────────────────────
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{lipsum}       % placeholder text — remove before submission
+\usepackage{todonotes}    % \todo{} inline notes — remove before submission
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+
+% ── Custom commands ───────────────────────────────────────────
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert *1 \right\rVert}
+\newcommand{\X}{\mathbf{X}}
+\newcommand{\W}{\mathbf{W}}
+\newcommand{\Sig}{\mathbf{\Sigma}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+
+% ── Theorem-like environments ─────────────────────────────────
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+% ── Title block ───────────────────────────────────────────────
+\title{%
+    \textbf{Clustering and Dimensionality Reduction of Facial Data}\\[4pt]
+    \large COSC 3P96 — Machine Learning Project 5
+}
+\author{Author Name(s)}
+\date{March 2026}
+
+% ═════════════════════════════════════════════════════════════
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+% ─────────────────────────────────────────────────────────────
+\begin{abstract}
+% Summarise the whole project in ~200 words: dataset, methods
+% (PCA, K-Means, t-SNE), key findings from unsupervised analysis,
+% and the supervised extension (neural network + PCA).
+\end{abstract}
+
+% ─────────────────────────────────────────────────────────────
+\section{Introduction}
+\label{sec:intro}
+
+This project will explore various methods of dimensional reduction within predictive models. We will use the simplified dataset to provide informative visuals, which give insight to bias within the dataset, specifically label bias. Then, we will propose some actions the data distributor can take to limit bias within their set, and thus, improve model's performance when they are trained on it. As a secondary exploration, I was curious as to how feature reduction would affect performance within supervised learning. We evaluate the tradeoff between \textit{accuracy} and robustness, and \textit{efficiency}. These are two competing metrics, better performance will require more computation, so its important to find a good balance between, where we can save training time and still preserve accuracy.
+% Contextualise dimensionality reduction and clustering in ML.
+% State the research questions and contributions.
+% Briefly preview the two-part structure of the report.
+
+% ─────────────────────────────────────────────────────────────
+\section{Dataset}
+\label{sec:dataset}
+I used the CelebA dataset, which is a set of celebrity faces as images, paired with facial features as string metadata. The images are 178 by 218, along with 40 features to describe the image, such as \textit{Male, smiling,} or \textit{Attractive}.
+% Describe the CelebA dataset: scale, image dimensions,
+% attribute labels, train/val/test split, any preprocessing
+% (resizing, flattening, normalisation) applied before analysis.
+
+\subsection{Preprocessing Pipeline}
+To prepare the data, we performed a reduction to the image size, in aim to limit the total count of pixels to train on. Then, we mean centered the data by subtracitng each column's mean from every data point.
+
+% Pixel normalisation, flattening strategy, any augmentation.
+
+\subsection{Exploratory Data Analysis}
+
+
+Observing the dataset, we can see thata there are various frequency of the classified attributes. We plotted the prevalence of each attribute in *FIGURE*. 
+ 
+% Sample images, class distribution, raw pixel statistics.
+
+- -
+\section*{Principal Component Analysis (PCA)}
+\label{subsec:pca}
+
+PCA is a linear dimensionality reduction technique that projects data onto the directions of maximum variance. We apply PCA to our best-performing models to evaluate the computation--accuracy tradeoff.
+
+\subsection{Mathematical Definition}
+
+Given a centered data matrix $\mathbf{X} \in \mathbb{R}^{N \times d}$ (mean-subtracted), PCA seeks orthogonal directions $\mathbf{v}_1, \ldots, \mathbf{v}_k$ that maximize the variance of the projected data. The covariance matrix is:
+\[
+\mathbf{C} = \frac{1}{N-1} \mathbf{X}^T \mathbf{X} \in \mathbb{R}^{d \times d}
+\]
+
+The principal components are the eigenvectors of $\mathbf{C}$, sorted by decreasing eigenvalue:
+\[
+\mathbf{C} \mathbf{v}_k = \lambda_k \mathbf{v}_k, \quad \lambda_1 \geq \lambda_2 \geq \cdots \geq \lambda_d
+\]
+
+The eigenvalue $\lambda_k$ equals the variance of the data projected onto $\mathbf{v}_k$. To reduce from $d$ to $d'$ dimensions, we form the projection matrix $\mathbf{V} = [\mathbf{v}_1, \ldots, \mathbf{v}_{d'}] \in \mathbb{R}^{d \times d'}$ and transform:
+\[
+\mathbf{X}_{\text{reduced}} = \mathbf{X} \mathbf{V} \in \mathbb{R}^{N \times d'}
+\]
+
+The fraction of total variance retained is:
+\[
+\text{Explained variance ratio} = \frac{\sum_{k=1}^{d'} \lambda_k}{\sum_{k=1}^{d} \lambda_k}
+\]
+
+
+\subsubsection{Implementation}
+% Centring, SVD vs. eigen approach, choice of $k$ components,
+% scree plot, reconstruction examples.
+
+\subsubsection{Trade-offs and Limitations}
+% Linearity assumption, information loss, sensitivity to
+% scaling, interpretability of principal components.
+
+
+% ─────────────────────────────────────────────────────────────
+\section{Part I — Unsupervised Learning}
+\label{sec:part1}
+
+We will implement 2 unsupervised approaches on the compressed data. This can be beneficial for clustering, giving associations to different 'types of faces'.  Furthermore, when dimension is reduced to a practical scale, like 2D, we can visualize these clusters and see how they relate and differ. This allows us to make insight on label bias within the dataset (SEE *REF*).
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+    % - - - - - - - - - - - - - - - - - - - 
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{K-Means Clustering}
+    \label{subsec:kmeans}
+	First, we implement K-means to make these associated clusters.
+	K-means iteratively assigns cluster centers randomly initilaly, then assigns each data point to a cluster, then shifts the centroid to the midpoint of its associated data points. This will repeat until the centroids converge, changing very slightly. 
+        \subsubsection{Algorithm}
+
+        K-Means partitions a dataset $\X = \{\mathbf{x}_1, \dots, \mathbf{x}_n\} \subset \R^d$
+        into $K$ disjoint clusters $\mathcal{C} = \{C_1, \dots, C_K\}$, where each $C_i$
+        collects the points assigned to centroid $i$:
+        %
+        \begin{equation}
+            \mathcal{C} = \bigl\{\, C_i \subseteq \X \;\big|\;
+            \mathbf{x} \in C_i \Leftrightarrow i = \argmin_{j}\,\norm{\mathbf{x} - \boldsymbol{\mu}_j}^2,\;
+            C_i \cap C_j = \emptyset\; (i \neq j),\;
+            \bigcup_i C_i = \X \,\bigr\}
+            \label{eq:kmeans_partition}
+        \end{equation}
+        %
+        The algorithm minimises the total within-cluster sum of squared distances (inertia):
+        %
+        \begin{equation}
+            \mathcal{L}(\mathcal{C}) = \sum_{i=1}^{K} \sum_{\mathbf{x} \in C_i}
+            \norm{\mathbf{x} - \boldsymbol{\mu}_i}^2, \qquad
+            \boldsymbol{\mu}_i = \frac{1}{|C_i|}\sum_{\mathbf{x} \in C_i} \mathbf{x}
+            \label{eq:kmeans_loss}
+        \end{equation}
+
+        \begin{algorithm}[H]
+        \caption{K-Means Clustering (Lloyd's Algorithm)}
+        \label{alg:kmeans}
+        \KwIn{Data matrix $\X \in \R^{n \times d}$,\; number of clusters $K$}
+        \KwOut{Cluster partition $\mathcal{C} = \{C_1, \dots, C_K\}$}
+
+        \BlankLine
+        \tcp{Step 1 — Random initialisation}
+        Sample $K$ distinct points uniformly at random from $\X$ as initial centroids
+        $\boldsymbol{\mu}_1^{(0)}, \dots, \boldsymbol{\mu}_K^{(0)}$\;
+
+        \BlankLine
+        $t \leftarrow 0$\;
+        \Repeat{\textup{convergence} \textup{(see stopping condition below)}}{
+            \BlankLine
+            \tcp{Step 2 — Assign each point to the nearest centroid}
+            \For{$\mathbf{x} \in \X$}{
+                $a(\mathbf{x}) \leftarrow \displaystyle\argmin_{j \in \{1,\dots,K\}}
+                \norm{\mathbf{x} - \boldsymbol{\mu}_j^{(t)}}^2$\;
+            }
+            $C_i^{(t+1)} \leftarrow \bigl\{\mathbf{x} \in \X : a(\mathbf{x}) = i\bigr\}$
+            \quad for each $i$\;
+
+            \BlankLine
+            \tcp{Step 3 — Recompute centroids as cluster means}
+            \For{$i = 1$ \KwTo $K$}{
+                $\boldsymbol{\mu}_i^{(t+1)} \leftarrow
+                \dfrac{1}{|C_i^{(t+1)}|}\displaystyle\sum_{\mathbf{x} \in C_i^{(t+1)}} \mathbf{x}$\;
+            }
+
+            \BlankLine
+            $t \leftarrow t + 1$\;
+        }
+        \Return $\mathcal{C} = \{C_1^{(t)}, \dots, C_K^{(t)}\}$\;
+        \end{algorithm}
+
+        \noindent\textbf{Stopping condition (TBD).}
+        % Options to pick from:
+        %   (a) Centroid shift below threshold: \max_i \|\mu_i^{(t)} - \mu_i^{(t-1)}\| < \varepsilon
+        %   (b) No reassignment: a^{(t)}(x) = a^{(t-1)}(x) for all x
+        %   (c) Inertia improvement below threshold: |L^{(t)} - L^{(t-1)}| < \varepsilon
+        %   (d) Maximum iteration count reached
+
+        \subsubsection{Choosing \texorpdfstring{$k$}{k}}
+        In this implementation, we chose $k=8$, in aim to develop a generalization to the types of people, for example, blondes, bearded people, bald people. 
+        
+        \subsubsection{Clustered Results}
+        
+        Running clustering on $k=8$, we observed that the majority of separation and classification was based on the premise of background colour. *SEE FIG* 
+        
+        So, to combat this fact, we analyzed the 30 x 30 subsection in the center, aiming to find semantic structure pertaining to just the facial data, rather than the noise surrounding them. On the subsection, we reran PCA, to further reduce the dimension, and then clustered on this dataset instead. The results are interesting. We can see a cluster representing \textit{round faces, blonde hair, dark hair, hair and makeup done, pointy nose, and more}. This shows that K-means can find correlation between images, especially with appropriate preprocessing.
+        % Results, cluster assignments, representative images per cluster.
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Hierarchical Clustering}
+    \label{subsec:hierarchical}
+    % Primary file: hierarchical.py
+    % Agglomerative clustering with Ward linkage applied to PCA-reduced features.
+
+        \subsubsection{Linkage Methods}
+        % Comparison of single, complete, average, and Ward linkage.
+        % Ward minimises within-cluster variance at each merge step — preferred
+        % for compact, roughly equal-sized clusters.
+
+        \subsubsection{Dendrogram Analysis}
+        % Dendrogram structure: how to read cut height, number of flat clusters.
+        % Sub-sample to N_HC=300 for tractability; dendrogram.png output.
+        % 4-panel figure: dendrogram, cluster assignments, representative images.
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{t-SNE Visualisation}
+    \label{subsec:tsne}
+    % ── What t-SNE is ────────────────────────────────────────────────────────
+    % t-SNE (t-Distributed Stochastic Neighbour Embedding, van der Maaten &
+    % Hinton 2008) is a non-linear dimensionality reduction technique designed
+    % purely for 2-D / 3-D visualisation — NOT for feature extraction.
+    %
+    % Core idea: preserve local neighbourhood structure.
+    %   1. In the HIGH-dimensional space, define a probability p_{ij} ∝ the
+    %      Gaussian similarity between points x_i and x_j.  Points that are
+    %      close get high p_{ij}; distant points get ~0.
+    %
+    %   2. In the LOW-dimensional embedding, define q_{ij} using a Student-t
+    %      distribution (heavy tails).  The t-distribution lets moderately
+    %      distant points spread out, fixing the "crowding problem" of earlier
+    %      SNE.
+    %
+    %   3. Minimise the KL divergence between P and Q via gradient descent:
+    %        KL(P || Q) = Σ_{i≠j} p_{ij} log(p_{ij} / q_{ij})
+    %      This pulls together similar points and pushes apart dissimilar ones.
+    %
+    % Key hyperparameter — perplexity:
+    %   Roughly controls the effective number of neighbours considered for each
+    %   point when computing p_{ij}.  Low perplexity → tight local clusters;
+    %   high perplexity → more global structure visible.
+    %   Typical range: 5–50.  We sweep several values and report the clearest.
+    %
+    % Why use it here:
+    %   After K-Means assigns cluster labels we use t-SNE to produce a 2-D
+    %   scatter plot coloured by cluster — giving an intuitive sanity-check of
+    %   whether the clusters are geometrically coherent in the original space.
+    %   t-SNE is applied to the PCA-reduced features (not raw pixels) for
+    %   computational tractability and to remove noise dimensions first.
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Visual Evaluation}
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Results and Discussion — Part I}
+    \label{subsec:results1}
+    
+    
+    When data is reduced to 2 dimensions, and the order of the data is preserved, (similar points in high-D are close in 2D), we can begin to see relations as well as some inconsistencies in the dataset. For example, in *REF*, we see an image of a woman, who is classified as a man by the label. This was enabled by being able to see where classifications meshed and looking along the boundary where Male and not male attributes changed. We also analyzed other sensitive data points such as, \"attractive\", or \"young\", to look for similar inconsistencies. We see a distinct separation between those who were awarded the attractive attribute and those who aren't. Then we can find someone who is clearly attractive, but was not given that label *REF*. Similar for the other attributes . *REF*
+    % Cluster quality metrics (silhouette, Davies–Bouldin),
+    % visual inspection, interpretation of cluster semantics.
+
+% ─────────────────────────────────────────────────────────────
+\section{Part II — PCA as a Preprocessing Stage for Supervised Learning}
+\label{sec:part2}
+Additoinally, we want to try pca on supervised learning to see how we can balance efficiency and accuracy. 
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Motivation}
+    \label{subsec:sup_motivation}
+    % ── Why use PCA as a preprocessing step for supervised learning? ─────────
+    %
+    Part I showed that PCA captures most variance in far fewer dimensions
+    than the raw pixel space.  The natural follow-up question is:
+    does feeding those compressed representations to a supervised model
+    (rather than raw pixels) actually improve learning?
+   
+    We hypothesise several potential benefits:
+          (a) Faster convergence — smaller input dimensionality means fewer
+          weights in the first layer, so each gradient step is cheaper and
+          the loss surface may be smoother.
+    %
+      (b) Better generalisation — by discarding low-variance (often noisy)
+           dimensions before training, PCA acts as a form of regularisation,
+           potentially reducing overfitting on high-dimensional pixel inputs.
+    %
+      (c) Reduced training time — fewer input features → fewer FLOPs per
+          forward/backward pass → lower wall-clock time per epoch.
+    %
+      (d) Interpretable ablation — by varying k (number of PCs retained)
+           we get a clean axis along which to study the accuracy–efficiency
+          trade-off, which is hard to do with raw pixel dropout.
+    %
+    Importantly, these benefits are not guaranteed: too few PCs lose
+     discriminative signal and hurt accuracy.  The experiments in
+    % Section~\ref{subsec:sup_results} test where this trade-off lands
+    % for the CelebA attribute-prediction task.
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Methodology}
+    \label{subsec:sup_method}
+
+        \subsubsection{MLP Architecture (NumPy, from Scratch)}
+        % Primary file: neural_net_numpy.py
+        % 2-hidden-layer fully-connected network: input → 256 → 256 → 1.
+        % Activations: ReLU (hidden), Sigmoid (output).
+        % Initialisation: He (Kaiming) for ReLU layers.
+        % Loss: Binary Cross-Entropy.  Optimiser: SGD with fixed learning rate.
+        % Target attribute: Smiling.  Splits: 10k train / 2k val / 2k test.
+
+        \subsubsection{Experimental Design}
+        % Conditions: raw pixels ($k=0$, dim=3072) vs.\ PCA-$k$ for
+        %   $k \in \{25, 50, 100, 200, 500\}$.
+        % Fixed random seed; identical hyperparameters across all conditions.
+        % Only the input dimensionality (and therefore first-layer weight count)
+        % changes between conditions.
+
+        \subsubsection{Evaluation Metrics}
+        % Classification accuracy, F1-score, AUC-ROC (trapezoidal rule).
+        % Convergence: loss and accuracy curves per epoch.
+        % Efficiency: wall-clock training time per epoch; speedup vs.\ raw baseline.
+
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Results}
+    \label{subsec:sup_results}
+
+        \subsubsection{Accuracy--Compression Trade-off Curve}
+        % Primary result: plot accuracy, F1, and AUC-ROC vs.\ $k$.
+        % Table comparing all metrics across raw-pixel and PCA-$k$ conditions.
+        % Identify the $k_\star = \argmax_k \mathrm{Acc}(k)$.
+        % Key question: does performance \emph{increase} from $k=0$ to some
+        % intermediate $k$ before declining?  If so, PCA functions as a
+        % regulariser (noise removal), not merely as a compressor.
+
+        \subsubsection{Convergence Analysis}
+        % Loss and validation-accuracy curves per condition.
+        % Does lower $k$ converge faster (fewer gradient steps to plateau)?
+        % Report epochs to reach 90\% of final accuracy for each condition.
+
+        \subsubsection{Accuracy--Efficiency Trade-off}
+        \label{subsubsec:acc_efficiency}
+        % This section quantifies the \emph{cost} of the accuracy achieved
+        % at each $k$ — not just whether accuracy is high, but whether it is
+        % high \emph{relative to} the computational budget consumed.
+        %
+        % Metrics reported:
+        %   (a) Wall-clock time per epoch (seconds); total training time.
+        %   (b) Speedup factor: t(k=0) / t(k) — how many times faster than
+        %       the raw-pixel baseline.
+        %   (c) Accuracy retained: Acc(k) / Acc(k=0) — fraction of baseline
+        %       performance preserved.
+        %   (d) Efficiency score: [Acc(k) / Acc(k=0)] / [t(k) / t(k=0)]
+        %       — accuracy retained per unit of relative training cost.
+        %       A score > 1 means the model retains more accuracy than it
+        %       spends in training time (relative to baseline).
+        %
+        % Visualisation: scatter plot with training time on the x-axis and
+        % test accuracy on the y-axis; each point is labelled with its $k$.
+        % Points closer to the top-left corner dominate (Pareto-optimal).
+        % The raw-pixel baseline ($k=0$) anchors the right edge.
+        %
+        % Expected finding: moderate $k$ (e.g.\ 50--100) lies on or near
+        % the Pareto frontier — nearly matching raw-pixel accuracy at a
+        % fraction of the training cost.
+
+    % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Discussion and Conclusions — Part II}
+    \label{subsec:sup_discussion}
+    % Interpret the results in light of the hypotheses stated in
+    % Section~\ref{subsec:sup_motivation}.
+    %
+    % Key discussion points:
+    %   1. The accuracy--compression trade-off: is there a $k_\star$ where
+    %      PCA improves over raw-pixel performance (regularisation regime)?
+    %      Or does accuracy decrease monotonically from $k=0$?
+    %
+    %   2. The accuracy--efficiency trade-off (Section~\ref{subsubsec:acc_efficiency}):
+    %      which $k$ is Pareto-optimal — i.e.\ achieves the best accuracy
+    %      per unit of training time?  This is the practically relevant
+    %      question: in a resource-constrained setting, what compression
+    %      level should a practitioner choose?
+    %
+    %   3. Dataset compression as a tool: PCA reduces the input matrix size
+    %      by a factor of $d/k$ (e.g.\ $3072/50 = 61\times$).  Discuss
+    %      the implications for storage, data transmission, and inference
+    %      latency in addition to training time.
+    %
+    %   4. When does PCA hurt? Aggressive compression ($k \ll k_\star$)
+    %      discards discriminative variance; the model underfits.
+    %
+    %   5. Limitations: linear PCA, fixed MLP architecture, single attribute
+    %      target, single dataset.  Results may not generalise to deeper
+    %      networks or richer label sets.
+
+% ─────────────────────────────────────────────────────────────
+\section{Overall Conclusions}
+\label{sec:conclusions}
+% Synthesise findings across both parts.
+% Broader take-aways about PCA as a general tool.
+% Future directions (autoencoders, UMAP, deeper architectures).
+
+% ─────────────────────────────────────────────────────────────
+\appendix
+
+\section{Additional Figures}
+\label{app:figures}
+% Overflow plots: extra t-SNE perplexity sweeps, reconstruction grids, etc.
+
+\section{Hyperparameter Tables}
+\label{app:hyperparams}
+% Full grid-search results or fixed hyperparameter choices.
+
+% ─────────────────────────────────────────────────────────────
+\bibliography{report/references}
+
+\end{document}
