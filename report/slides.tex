@@ -63,6 +63,9 @@
 \usepackage{xcolor}
 \usepackage{colortbl}
 
+% ── Bibliography ──────────────────────────────────────────────
+\usepackage{natbib}
+
 % ── Tables ────────────────────────────────────────────────────
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -168,6 +171,7 @@
       \item \textbf{Attributes:} 40 binary labels per image\\
             (Male, Smiling, Young, Attractive, \ldots)
       \item \textbf{Resolution:} 218$\times$178 RGB
+     \item Dataset introduced by \cite{liu2015celeba}
     \end{itemize}
 
     \column{0.57\textwidth}
@@ -249,7 +253,7 @@
       \begin{itemize}
         \item 2 hidden layers, 256 units, ReLU, He init
         \item Sweep $k \in \{0, 25, 50, 100, 200, 500\}$
-        \item $k=0$: raw pixel baseline (3072 dims)
+        \item $k=0$: raw pixel baseline (10{,}752 dims)
         \item Evaluate accuracy, F1, train time
       \end{itemize}
     \end{block}
@@ -262,7 +266,7 @@
 % ─────────────────────────────────────────────────────────────
 
 \begin{frame}{PCA — Compression Sweep}
-  PCA finds an orthonormal basis maximising explained variance:
+  PCA finds an orthonormal basis maximising explained variance \cite{pearson1901pca}:
   \[
     \X \approx \X_k = \mathbf{U}_k \mathbf{U}_k^\top \X,
     \qquad \mathbf{U}_k \in \R^{d \times k}
@@ -292,7 +296,7 @@
 \begin{frame}{K-Means — Algorithm \& Choice of $K$}
   \begin{columns}[T]
     \column{0.54\textwidth}
-    \textbf{Objective:} minimise within-cluster inertia
+    \textbf{Objective:} minimise within-cluster inertia \cite{macqueen1967kmeans,arthur2007kmeanspp}
     \[
       \mathcal{L} = \sum_{i=1}^{K} \sum_{\mathbf{x} \in C_i}
       \norm{\mathbf{x} - \boldsymbol{\mu}_i}^2
@@ -303,17 +307,17 @@
       \item Recompute centroids as cluster means
       \item Repeat until convergence
     \end{enumerate}
-    \bigskip
-    \begin{block}{Why $K = 8$?}
-      Chosen to capture broad semantic face types: blonde hair,
-      beards, bald, heavy makeup, dark skin, angular vs.\ rounded
-      facial structure.
-    \end{block}
 
     \column{0.42\textwidth}
     \begin{block}{PCA preprocessing}
       Features compressed to $k=100$ principal components
       before clustering — fixed across all experiments.
+    \end{block}
+        \bigskip
+    \begin{block}{Why $K = 8$?}
+    	Chosen to capture broad semantic face types: blonde hair,
+    	beards, bald, heavy makeup, dark skin, angular vs.\ rounded
+    	facial structure.
     \end{block}
   \end{columns}
 \end{frame}
@@ -326,18 +330,18 @@
   \vspace{1pt}
   \begin{columns}[T]
     \column{0.50\textwidth}
-      \includegraphics[width=0.88\linewidth]{cluster_grid_fullimg_row_0.png}\\[-1pt]
-      {\tiny C0 — warm, golden-toned backgrounds}\\[2pt]
+      \includegraphics[width=0.88\linewidth]{cluster_grid_fullimg_row_2.png}\\[-1pt]
+      {\tiny C2 — blue backgrounds, face turned}\\[2pt]
       \includegraphics[width=0.88\linewidth]{cluster_grid_fullimg_row_3.png}\\[-1pt]
-      {\tiny C3 — colourful, busy event backgrounds}\\[2pt]
+      {\tiny C3 — brighter backgrounds, central faces}\\[2pt]
       \includegraphics[width=0.88\linewidth]{cluster_grid_fullimg_row_6.png}\\[-1pt]
-      {\tiny C6 — pale teal / light studio backgrounds}
+      {\tiny C6 — angled face / light backgrounds}
 
     \column{0.47\textwidth}
       \includegraphics[width=0.88\linewidth]{cluster_grid_fullimg_row_5.png}\\[-1pt]
-      {\tiny C5 — cool, dark-toned backgrounds}\\[2pt]
+      {\tiny C5 — central face, dark lower half}\\[2pt]
       \includegraphics[width=0.88\linewidth]{cluster_grid_fullimg_row_7.png}\\[-1pt]
-      {\tiny C7 — dark event / low-key backgrounds}\\[4pt]
+      {\tiny C7 — dark background / low lighting}\\[4pt]
       \begin{block}{}
         \small Every highlighted cluster is separated by
         \textbf{background colour}, not a single facial attribute.
@@ -386,13 +390,13 @@
 
     \column{0.47\textwidth}
       \includegraphics[width=0.88\linewidth]{cluster_grid_row_5.png}\\[-1pt]
-      {\tiny C5 — blonde hair (consistent across all samples)}\\[2pt]
+      {\tiny C5 — blonde hair}\\[2pt]
       \includegraphics[width=0.88\linewidth]{cluster_grid_row_7.png}\\[-1pt]
       {\tiny C7 — short-haired males, angular features}\\[4pt]
       \begin{block}{}
-        \small Clusters now reflect \textbf{facial appearance}.
-        The right preprocessing turns background noise into
-        semantically meaningful structure.
+        \small Clusters better reflect \textbf{facial appearance}.
+        Preprocessing limits background noise and analyzes
+        face structure. Still see inconsistencies and biasing towards face position, angle etc.
       \end{block}
   \end{columns}
 \end{frame}
@@ -433,22 +437,95 @@
 %  \end{columns}
 %\end{frame}
 
-\begin{frame}{t-SNE Visualisation}
-	\begin{itemize}
-		\item Non-linear 2-D embedding that preserves \emph{local} neighbourhood structure
-		\item Minimises $\mathrm{KL}(P \| Q)$: Gaussian similarities in high-$d$,
-		Student-$t$ in low-$d$ (heavy tails eliminate the crowding problem)
-		\item Applied to PCA-100 features; perplexity $= 30$, $N = 1{,}000$ images
-	\end{itemize}
-	\begin{center}
-		\includegraphics[width=0.72\textwidth]{tsne.png}
-	\end{center}
-	\bigskip
-	\begin{center}
-		\href{file:///C:/Users/Chris/Proj396/celeba_tsne.html}{%
-			\beamerbutton{Open interactive t-SNE explorer (celeba\_tsne.html)}}
-	\end{center}
+\begin{frame}{Pixel Clustering Has a Fundamental Limit}
+  \begin{alertblock}{The crop window assumes the face is centred}
+    \begin{itemize}
+      \item Extreme poses, zoomed-out shots, or off-centre subjects
+            place the face \emph{outside} the $30{\times}30$ crop
+      \item Lighting, expression, and accessories still bleed
+            into pixel variance even when the face is present
+      \item Clusters capture \textbf{visual texture}, not the
+            semantic attributes we actually care about
+    \end{itemize}
+  \end{alertblock}
+  \bigskip
+  \begin{block}{New approach: skip pixels entirely}
+    CelebA already provides \textbf{40 binary semantic labels} per image.\\
+    Cluster directly in \textbf{label space} — semantic structure is baked in
+    by definition.
+  \end{block}
 \end{frame}
+
+\begin{frame}{Label-Space K-Means — Semantically Pure Clusters}
+  \begin{block}{Features: 40 binary CelebA attributes (not pixels). K-Means $K=8$.}
+  \end{block}
+  \vspace{2pt}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_0.png}\\[-1pt]
+      {\tiny C0 — middle-aged males}\\[2pt]
+      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_1.png}\\[-1pt]
+      {\tiny C1 — young women (diverse skin tones)}\\[2pt]
+      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_5.png}\\[-1pt]
+      {\tiny C5 — short hair / bald males}
+
+    \column{0.47\textwidth}
+      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_7.png}\\[-1pt]
+      {\tiny C7 — glamorous women, heavy makeup}\\[2pt]
+      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_2.png}\\[-1pt]
+      {\tiny C2 — older males}\\[4pt]
+      \begin{block}{}
+        \small Every cluster is now defined by \textbf{co-occurring
+        semantic labels}, not pixel colour.
+        Age, gender, and style attributes align cleanly with no image preprocessing.
+      \end{block}
+  \end{columns} 
+\end{frame}      
+
+
+
+\begin{frame}{t-distributed Stochastic Neighbor Embedding (t-SNE)}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+    \begin{itemize}
+      \item Takes high-dimensional data and places each point in 2-D so that
+            \textbf{similar points stay close together}
+      \item Nearby points in high-$d$ are modelled with a Gaussian;
+            in 2-D with a heavier-tailed Student-$t$ — this prevents
+            points from being crushed into the centre
+      \item Optimises the layout by minimising $\mathrm{KL}(P \| Q)$ \cite{maaten2008tsne}:
+            the mismatch between the two neighbourhood distributions
+      \item Applied to PCA-100 features;
+            perplexity $= 30$, $N = 1{,}000$ images
+    \end{itemize}
+
+    \column{0.47\textwidth}
+    \begin{center}
+      \includegraphics[width=\linewidth]{label_tsne_clusters.png}\\[2pt]
+      {\small K-Means clusters in label space}
+    \end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Label-Space t-SNE — Clear Cluster Separation}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+    \begin{center}
+      \includegraphics[width=\linewidth]{label_tsne_sensitive.png}\\[2pt]
+      {\small Sensitive attribute overlay (label space)}
+    \end{center}
+
+    \column{0.44\textwidth}
+    \vspace{8pt}
+    \begin{alertblock}{Contrast with pixel-space}
+      Pixel-space t-SNE showed a diffuse, near-uniform cloud.
+      Label-space t-SNE reveals \textbf{well-separated, compact clusters}
+      — confirming that the semantic information is there, but pixel
+      features bury it under irrelevant variation.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
 
 
 \begin{frame}{Interactive Visualisations}
@@ -527,21 +604,26 @@
   \begin{columns}[T]
     \column{0.52\textwidth}
     \begin{itemize}
-      \item Placed \emph{far} from the class boundary inside the \textit{Young} cluster
-      \item Labelled \textit{Not Young}
-      \item Distance from boundary rules out a borderline case — clear annotation error
+      \item Errors occur in \textbf{both directions} — not just borderline cases
+      \item Left: visually young, placed deep in the \textit{Young} cluster,
+            yet labelled \textit{Not Young}
+      \item Right: visually older, yet labelled \textit{Young}
+      \item Both sit \emph{far} from the class boundary — clear annotation errors
     \end{itemize}
     \bigskip
     \begin{alertblock}{Takeaway}
-      Even unambiguous cases can be mislabelled when annotation
-      quality is not enforced.
+      Mislabelling is not random noise — it is systematic.
+      Annotators appear to rely on visual cues that do not reliably
+      reflect the intended attribute.
     \end{alertblock}
 
     \column{0.44\textwidth}
-    \vfill
-    \centering
-    \includegraphics[height=0.8\textheight, width=0.95\linewidth, keepaspectratio]{young_lady_far.png}
-    \vfill
+    \begin{minipage}[c][0.72\textheight][c]{\linewidth}
+      \centering
+      \includegraphics[width=0.48\linewidth, keepaspectratio]{young_lady_far.png}\hfill
+      \includegraphics[width=0.48\linewidth, keepaspectratio]{youngbull.png}\\[4pt]
+      {\small Left: \textit{Not Young} label \quad Right: \textit{Young} label}
+    \end{minipage}
   \end{columns}
 \end{frame}
 
@@ -582,7 +664,6 @@
     \column{0.52\textwidth}
     \begin{itemize}
       \item \textbf{Input:} $k$-dimensional PCA features
-            ($k=0$: raw 3072-dim pixels)
       \item \textbf{Hidden:} $256 \to 256$, ReLU, He init
       \item \textbf{Output:} 1 unit, Sigmoid
       \item \textbf{Loss:} Binary Cross-Entropy
@@ -596,6 +677,7 @@
     \end{block}
 
     \column{0.45\textwidth}
+    \centering
     \begin{tikzpicture}[
         node distance=0.5cm,
         layer/.style={draw, rounded corners, fill=BrockLight,
@@ -622,7 +704,7 @@
       \textbf{$k$} & \textbf{Dim} & \textbf{Accuracy} &
       \textbf{Time/ep} & \textbf{Speedup} & \textbf{Acc retained} & \textbf{Eff.\ score} \\
       \midrule
-      0 (raw) & 3072 & 0.757 & 2.49s &  1.0$\times$ & 1.000 &  1.00 \\
+      0 (raw) & 10{,}752 & 0.757 & 2.49s &  1.0$\times$ & 1.000 &  1.00 \\
       25      &   25 & 0.624 & 0.18s & 14.0$\times$ & 0.824 & 11.51 \\
       50      &   50 & 0.652 & 0.17s & 14.8$\times$ & 0.861 & 12.75 \\
       100     &  100 & 0.678 & 0.21s & 11.8$\times$ & 0.895 & 10.56 \\
@@ -669,60 +751,47 @@
   \end{columns}
 \end{frame}
 
+
 % ─────────────────────────────────────────────────────────────
-\section{Discussion}
+\section{Live Testing}
 % ─────────────────────────────────────────────────────────────
 
-\begin{frame}{Does PCA Capture the Same Structure in Both Analyses?}
-  \begin{columns}[T]
-    \column{0.52\textwidth}
-    \begin{itemize}
-      \item $k$ is the shared free parameter in both experiments
-      \item Plot silhouette score and test accuracy on the same axis
-      \item \textbf{If optimal $k$ coincides:} PCA finds geometry
-            that is meaningful for both clustering and classification
-      \item \textbf{If they diverge:} the structure that separates
-            clusters is not the same as the structure that predicts
-            facial attributes
-    \end{itemize}
-
-    \column{0.45\textwidth}
-    \includegraphics[width=\textwidth]{cross_analysis_k.png}
-  \end{columns}
+\begin{frame}{Testing — Cluster Assignment}
+  \begin{block}{Input: single unseen face image processed through the full pipeline}
+  \end{block}
+  \vspace{4pt}
+  \begin{center}
+    \includegraphics[width=0.92\linewidth]{me_cluster.png}
+  \end{center}
+  \vspace{2pt}
+  {\small Left: input image \quad Remaining: 5 nearest neighbours inside the assigned cluster}
 \end{frame}
 
-% ─────────────────────────────────────────────────────────────
-\section{Conclusions}
-% ─────────────────────────────────────────────────────────────
+\begin{frame}{Testing — Smile Prediction Across Models}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+    \begin{itemize}
+      \item Same image passed through every trained MLP in the $k$-sweep
+      \item Each model applies its own PCA transform before prediction
+      \item Bar shows $P(\text{Smiling})$ — green $\geq 0.5$, red $< 0.5$
+    \end{itemize}
+    \bigskip
+    \begin{alertblock}{Observation}
+      Models with different compression levels can disagree —
+      illustrating how feature dimensionality affects prediction
+      confidence even on the same input.
+    \end{alertblock}
 
-\begin{frame}{Conclusions}
-  \begin{block}{Unsupervised clustering}
-    \begin{itemize}
-      \item PCA at $k = $ \todo{X} captures $\geq 90\%$ variance
-      \item K-Means ($K = $ \todo{X}) and hierarchical clustering recover
-            \todo{describe cluster semantics}
-      \item t-SNE confirms geometric coherence;
-            ARI(Male) $= $ \todo{X}, NMI(Male) $= $ \todo{X}
-      \item Dataset bias visible in cluster composition — labels
-            reflect annotator perception, not ground truth
-    \end{itemize}
-  \end{block}
-  \begin{block}{Supervised MLP}
-    \begin{itemize}
-      \item Peak accuracy at $k = $ \todo{X}: \todo{X}\%
-            — PCA regularises at intermediate compression
-      \item Raw pixels ($k = 0$): \todo{X}\%;\quad $k = 500$: \todo{X}\%
-      \item Training speedup at best $k$: $\times$\todo{X} vs.\ baseline
-    \end{itemize}
-  \end{block}
+    \column{0.45\textwidth}
+    \includegraphics[width=\textwidth]{me_smiling.png}
+  \end{columns}
 \end{frame}
 
 \begin{frame}{Future Directions}
   \begin{itemize}
     \item Replace linear PCA with a variational autoencoder (nonlinear manifold)
-    \item UMAP as an alternative for both compression and visualisation
+    \item Use convolutions to detect facial subsection
     \item Multi-attribute prediction beyond \textit{Smiling}
-    \item Kernel PCA for nonlinear feature extraction
     \item Use bias-aware evaluation splits to separate demographic groups
   \end{itemize}
 \end{frame}

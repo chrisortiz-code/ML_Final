@@ -1,11 +1,11 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.23)  29 MAR 2026 23:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.19)  30 MAR 2026 12:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **./slides.tex
 (slides.tex
 LaTeX2e <2025-11-01>
-L3 programming layer <2026-01-19>
+L3 programming layer <2025-12-24>
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/beamer\beamer.cls
 Document Class: beamer 2026/01/22 v3.77 A class for typesetting presentations
 
@@ -393,7 +393,7 @@ Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
-Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
@@ -426,7 +426,7 @@ Package pdftexcmds Info: \pdfdraftmode found.
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
-Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
@@ -449,7 +449,7 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 \Hy@linkcounter=\count323
 \Hy@pagecounter=\count324
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
-File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
 ) (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
@@ -457,27 +457,27 @@ Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count325
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
-File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
 )
-Package hyperref Info: Option `bookmarks' set `true' on input line 4072.
-Package hyperref Info: Option `bookmarksopen' set `true' on input line 4072.
-Package hyperref Info: Option `implicit' set `false' on input line 4072.
-Package hyperref Info: Hyper figures OFF on input line 4201.
-Package hyperref Info: Link nesting OFF on input line 4206.
-Package hyperref Info: Hyper index ON on input line 4209.
-Package hyperref Info: Plain pages OFF on input line 4216.
-Package hyperref Info: Backreferencing OFF on input line 4221.
+Package hyperref Info: Option `bookmarks' set `true' on input line 4066.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 4066.
+Package hyperref Info: Option `implicit' set `false' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
-Package hyperref Info: Bookmarks ON on input line 4468.
+Package hyperref Info: Bookmarks ON on input line 4462.
 \c@Hy@tempcnt=\count326
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-LaTeX Info: Redefining \url on input line 4807.
+LaTeX Info: Redefining \url on input line 4801.
 \XeTeXLinkMargin=\dimen276
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
@@ -491,13 +491,13 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 \Fld@menulength=\count327
 \Field@Width=\dimen277
 \Fld@charsize=\dimen278
-Package hyperref Info: Hyper figures OFF on input line 6084.
-Package hyperref Info: Link nesting OFF on input line 6089.
-Package hyperref Info: Hyper index ON on input line 6092.
-Package hyperref Info: backreferencing OFF on input line 6099.
-Package hyperref Info: Link coloring OFF on input line 6104.
-Package hyperref Info: Link coloring with OCG OFF on input line 6109.
-Package hyperref Info: PDF/A mode OFF on input line 6114.
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
 \Hy@abspage=\count328
 
 
@@ -506,7 +506,7 @@ Package hyperref Message: Stopped early.
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
-File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
 \Fld@listcount=\count329
 \c@bookmark@seq@number=\count330
 
@@ -942,6 +942,13 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \minrowclearance=\skip74
 \rownum=\count369
 )
+(C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip75
+\bibsep=\skip76
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count370
+)
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen323
@@ -954,12 +961,12 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \cmidrulesep=\dimen330
 \cmidrulekern=\dimen331
 \defaultaddspace=\dimen332
-\@cmidla=\count370
-\@cmidlb=\count371
+\@cmidla=\count371
+\@cmidlb=\count372
 \@aboverulesep=\dimen333
 \@belowrulesep=\dimen334
-\@thisruleclass=\count372
-\@lastruleclass=\count373
+\@thisruleclass=\count373
+\@lastruleclass=\count374
 \@thisrulewidth=\dimen335
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
@@ -969,14 +976,14 @@ Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
 \TX@old@col=\dimen338
 \TX@target=\dimen339
 \TX@delta=\dimen340
-\TX@cols=\count374
+\TX@cols=\count375
 \TX@ftn=\toks54
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
-\multirow@colwidth=\skip75
-\multirow@cntb=\count375
-\multirow@dima=\skip76
+\multirow@colwidth=\skip77
+\multirow@cntb=\count376
+\multirow@dima=\skip78
 \bigstrutjot=\dimen341
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
@@ -1020,7 +1027,7 @@ Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
 aryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgf@plot@mark@count=\count376
+\pgf@plot@mark@count=\count377
 \pgfplotmarksize=\dimen346
 )
 \tikz@lastx=\dimen347
@@ -1035,19 +1042,19 @@ File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \tikz@figbox@bg=\box86
 \tikz@tempbox=\box87
 \tikz@tempbox@bg=\box88
-\tikztreelevel=\count377
-\tikznumberofchildren=\count378
-\tikznumberofcurrentchild=\count379
-\tikz@fig@count=\count380
+\tikztreelevel=\count378
+\tikznumberofchildren=\count379
+\tikznumberofcurrentchild=\count380
+\tikz@fig@count=\count381
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
 matrix.code.tex
 File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
-\pgfmatrixcurrentrow=\count381
-\pgfmatrixcurrentcolumn=\count382
-\pgf@matrix@numberofcolumns=\count383
+\pgfmatrixcurrentrow=\count382
+\pgfmatrixcurrentcolumn=\count383
+\pgf@matrix@numberofcolumns=\count384
 )
-\tikz@expandcount=\count384
+\tikz@expandcount=\count385
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
 z/libraries\tikzlibrarytopaths.code.tex
@@ -1084,69 +1091,69 @@ File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/algorithm2e\algorithm2e
 .sty
 Package: algorithm2e 2017/07/18 v5.2 algorithms environments
-\c@AlgoLine=\count385
+\c@AlgoLine=\count386
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
-\algocf@hangindent=\skip77
+\algocf@hangindent=\skip79
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.sty
 Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
-\c@checkoddpage=\count386
+\c@checkoddpage=\count387
 ) (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
 Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/relsize\relsize.sty
 Package: relsize 2013/03/29 ver 4.1
 )
-\skiptotal=\skip78
-\skiplinenumber=\skip79
-\skiprule=\skip80
-\skiphlne=\skip81
-\skiptext=\skip82
-\skiplength=\skip83
-\algomargin=\skip84
-\skipalgocfslide=\skip85
+\skiptotal=\skip80
+\skiplinenumber=\skip81
+\skiprule=\skip82
+\skiphlne=\skip83
+\skiptext=\skip84
+\skiplength=\skip85
+\algomargin=\skip86
+\skipalgocfslide=\skip87
 \algowidth=\dimen359
 \inoutsize=\dimen360
 \inoutindent=\dimen361
 \interspacetitleruled=\dimen362
 \interspacealgoruled=\dimen363
 \interspacetitleboxruled=\dimen364
-\algocf@ruledwidth=\skip86
+\algocf@ruledwidth=\skip88
 \algocf@inoutbox=\box89
 \algocf@inputbox=\box90
-\AlCapSkip=\skip87
-\AlCapHSkip=\skip88
-\algoskipindent=\skip89
+\AlCapSkip=\skip89
+\AlCapHSkip=\skip90
+\algoskipindent=\skip91
 \algocf@nlbox=\box91
 \algocf@hangingbox=\box92
 \algocf@untilbox=\box93
-\algocf@skipuntil=\skip90
+\algocf@skipuntil=\skip92
 \algocf@capbox=\box94
-\algocf@lcaptionbox=\skip91
-\algoheightruledefault=\skip92
-\algoheightrule=\skip93
-\algotitleheightruledefault=\skip94
-\algotitleheightrule=\skip95
-\c@algocfline=\count387
-\c@algocfproc=\count388
-\c@algocf=\count389
+\algocf@lcaptionbox=\skip93
+\algoheightruledefault=\skip94
+\algoheightrule=\skip95
+\algotitleheightruledefault=\skip96
+\algotitleheightrule=\skip97
+\c@algocfline=\count388
+\c@algocfproc=\count389
+\c@algocf=\count390
 \algocf@algoframe=\box95
 \algocf@algobox=\box96
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
-\lst@mode=\count390
+\lst@mode=\count391
 \lst@gtempboxa=\box97
 \lst@token=\toks57
-\lst@length=\count391
+\lst@length=\count392
 \lst@currlwidth=\dimen365
-\lst@column=\count392
-\lst@pos=\count393
+\lst@column=\count393
+\lst@pos=\count394
 \lst@lostspace=\dimen366
 \lst@width=\dimen367
-\lst@newlines=\count394
-\lst@lineno=\count395
+\lst@newlines=\count395
+\lst@lineno=\count396
 \lst@maxwidth=\dimen368
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
@@ -1154,8 +1161,8 @@ File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count396
-\lst@skipnumbers=\count397
+\c@lstnumber=\count397
+\lst@skipnumbers=\count398
 \lst@framebox=\box98
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
@@ -1172,7 +1179,7 @@ Package: listings 2025/11/14 1.11b (Carsten Heinz)
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
-47.
+50.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1180,28 +1187,28 @@ File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count398
+\l__color_backend_stack_int=\count399
 ) (slides.aux)
 \openout1 = `slides.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 147.
-LaTeX Font Info:    ... okay on input line 147.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 150.
+LaTeX Font Info:    ... okay on input line 150.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1241,16 +1248,16 @@ LaTeX Font Info:    ... okay on input line 147.
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count399
+\scratchcounter=\count400
 \scratchdimen=\dimen369
 \scratchbox=\box99
-\nofMPsegments=\count400
-\nofMParguments=\count401
+\nofMPsegments=\count401
+\nofMParguments=\count402
 \everyMPshowfont=\toks58
-\MPscratchCnt=\count402
+\MPscratchCnt=\count403
 \MPscratchDim=\dimen370
-\MPnumerator=\count403
-\makeMPintoPDFobject=\count404
+\MPnumerator=\count404
+\makeMPintoPDFobject=\count405
 \everyMPtoPDFconversion=\toks59
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
@@ -1263,81 +1270,81 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 147.
+Package hyperref Info: Link coloring OFF on input line 150.
  (slides.out) (slides.out)
 \@outlinefile=\write5
 \openout5 = `slides.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 147.
+(Font)                  OT1/lmr/m/n --> OT1/cmss/m/n on input line 150.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 147.
+(Font)                  OT1/lmr/bx/n --> OT1/cmss/b/n on input line 150.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 147.
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 150.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 147.
+(Font)                  OT1/cmss/b/n --> OT1/lmss/b/n on input line 150.
 \symnumbers=\mathgroup11
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 147.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 150.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
-(Font)              `pureletters' in the math version `normal' on input line 14
-7.
+(Font)              `pureletters' in the math version `normal' on input line 15
+0.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  OT1/mathkerncmss/m/sl --> T1/lmss/m/it on input line 14
-7.
+(Font)                  OT1/mathkerncmss/m/sl --> T1/lmss/m/it on input line 15
+0.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
-(Font)              `pureletters' in the math version `bold' on input line 147.
+(Font)              `pureletters' in the math version `bold' on input line 150.
 
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
 (Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/m/it on input line 1
-47.
+50.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 147.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 147.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 147.
+(Font)                  OT1/lmss/m/n --> T1/lmr/m/n on input line 150.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 150.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 147.
+(Font)                  OT1/lmss/m/n --> T1/lmss/m/n on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 147.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 147.
+(Font)                  OT1/lmss/bx/n --> T1/lmss/m/n on input line 150.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 147.
+(Font)                  OT1/lmr/m/it --> T1/lmss/m/it on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 147.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 147.
+(Font)                  OT1/lmr/bx/it --> T1/lmss/m/it on input line 150.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 147.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 147.
+(Font)                  OT1/lmtt/m/n --> T1/lmtt/m/n on input line 150.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 147.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 150.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 147.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 147.
+(Font)                  OT1/lmss/b/n --> T1/lmr/b/n on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 147.
+(Font)                  T1/lmss/b/n --> T1/lmss/b/n on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 147.
+(Font)                  T1/lmss/m/n --> T1/lmss/b/n on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 147.
+(Font)                  T1/lmss/m/it --> T1/lmss/b/it on input line 150.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 147.
-LaTeX Font Info:    Redeclaring symbol font `boldpureletters' on input line 147
+(Font)                  T1/lmtt/m/n --> T1/lmtt/b/n on input line 150.
+LaTeX Font Info:    Redeclaring symbol font `boldpureletters' on input line 150
 .
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
 (Font)              `boldpureletters' in the math version `normal' on input lin
-e 147.
+e 150.
 LaTeX Font Info:    Overwriting symbol font `boldpureletters' in version `norma
 l'
 (Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/bx/it on input line 
-147.
+150.
 LaTeX Font Info:    Encoding `OT1' has changed to `T1' for symbol font
 (Font)              `boldpureletters' in the math version `bold' on input line 
-147.
+150.
 LaTeX Font Info:    Overwriting symbol font `boldpureletters' in version `bold'
 
 (Font)                  OT1/mathkerncmss/bx/sl --> T1/lmss/bx/it on input line 
-147.
+150.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator-b
 asic-dictionary-English.dict
@@ -1363,13 +1370,13 @@ Dictionary: translator-numbers-dictionary, Language: English
 heorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-LaTeX Info: Redefining \microtypecontext on input line 147.
-Package microtype Info: Applying patch `item' on input line 147.
-Package microtype Info: Applying patch `toc' on input line 147.
-Package microtype Info: Applying patch `eqnum' on input line 147.
-Package microtype Info: Applying patch `footnote' on input line 147.
-Package microtype Info: Applying patch `verbatim' on input line 147.
-LaTeX Info: Redefining \microtypesetup on input line 147.
+LaTeX Info: Redefining \microtypecontext on input line 150.
+Package microtype Info: Applying patch `item' on input line 150.
+Package microtype Info: Applying patch `toc' on input line 150.
+Package microtype Info: Applying patch `eqnum' on input line 150.
+Package microtype Info: Applying patch `footnote' on input line 150.
+Package microtype Info: Applying patch `verbatim' on input line 150.
+LaTeX Info: Redefining \microtypesetup on input line 150.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1388,7 +1395,7 @@ Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count405
+\c@lstlisting=\count406
  (slides.nav) [1
 
 {C:/Users/Chris/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Chri
@@ -1398,7 +1405,7 @@ s/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] (slides.toc) [2
 
 ]
 LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
-184.
+188.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmss.fd
 File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1408,30 +1415,30 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-84.
+88.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-184.
+188.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-184.
+188.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 184.
+(Font)              <12> on input line 188.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 184.
+(Font)              <8> on input line 188.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 184.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 184
+(Font)              <6> on input line 188.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 188
 .
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
@@ -1440,7 +1447,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 184
+LaTeX Font Info:    Trying to load font information for U+msb on input line 188
 .
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -1450,13 +1457,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <12> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 188.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <8> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 188.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <6> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 188.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-84.
+88.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1466,26 +1473,26 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman
 (RS)
 )
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <12> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 188.
 
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <8> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 188.
 
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <6> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 188.
 
-<outputs/notebook/sample_grid.png, id=111, 963.6pt x 498.06075pt>
+<outputs/notebook/sample_grid.png, id=104, 963.6pt x 498.06075pt>
 File: outputs/notebook/sample_grid.png Graphic file (type png)
 <use outputs/notebook/sample_grid.png>
 Package pdftex.def Info: outputs/notebook/sample_grid.png  used on input line 1
-84.
+88.
 (pdftex.def)             Requested size: 243.27419pt x 125.73843pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 184.
+(Font)              <10.95> on input line 188.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 188.
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <10.95> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 184.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 188.
 
 
 [4
@@ -1494,14 +1501,14 @@ LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <10.95> not available
 {C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/
 Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc} <./
 outputs/notebook/sample_grid.png>]
-<outputs/notebook/attr_prevalence.png, id=154, 1074.414pt x 279.444pt>
+<outputs/notebook/attr_prevalence.png, id=149, 1074.414pt x 279.444pt>
 File: outputs/notebook/attr_prevalence.png Graphic file (type png)
 <use outputs/notebook/attr_prevalence.png>
 Package pdftex.def Info: outputs/notebook/attr_prevalence.png  used on input li
-ne 203.
+ne 207.
 (pdftex.def)             Requested size: 426.79135pt x 111.00383pt.
 
-Overfull \vbox (34.1807pt too high) detected at line 203
+Overfull \vbox (34.1807pt too high) detected at line 207
  []
 
 [5
@@ -1518,32 +1525,32 @@ Overfull \vbox (34.1807pt too high) detected at line 203
 
 ]
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <12> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 280.
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 284.
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <8> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 280.
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 284.
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <6> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 280.
-<outputs/notebook/pca_scree.png, id=265, 857.604pt x 279.444pt>
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 284.
+<outputs/notebook/pca_scree.png, id=261, 857.604pt x 279.444pt>
 File: outputs/notebook/pca_scree.png Graphic file (type png)
 <use outputs/notebook/pca_scree.png>
-Package pdftex.def Info: outputs/notebook/pca_scree.png  used on input line 280
+Package pdftex.def Info: outputs/notebook/pca_scree.png  used on input line 284
 .
 (pdftex.def)             Requested size: 213.39568pt x 69.5325pt.
-<outputs/notebook/compression_ratio.png, id=266, 259.7203pt x 117.43875pt>
+<outputs/notebook/compression_ratio.png, id=262, 259.7203pt x 117.43875pt>
 File: outputs/notebook/compression_ratio.png Graphic file (type png)
 <use outputs/notebook/compression_ratio.png>
 Package pdftex.def Info: outputs/notebook/compression_ratio.png  used on input 
-line 280.
+line 284.
 (pdftex.def)             Requested size: 200.59245pt x 90.70227pt.
  [11
 
  <./outputs/notebook/pca_scree.png> <./outputs/notebook/compression_ratio.png>]
-<outputs/notebook/pca_reconstructions_trimmed.png, id=279, 1233.60875pt x 705.6
+<outputs/notebook/pca_reconstructions_trimmed.png, id=276, 1233.60875pt x 705.6
 3625pt>
 File: outputs/notebook/pca_reconstructions_trimmed.png Graphic file (type png)
 <use outputs/notebook/pca_reconstructions_trimmed.png>
 Package pdftex.def Info: outputs/notebook/pca_reconstructions_trimmed.png  used
- on input line 286.
+ on input line 290.
 (pdftex.def)             Requested size: 320.0935pt x 183.09502pt.
  [12
 
@@ -1551,235 +1558,280 @@ Package pdftex.def Info: outputs/notebook/pca_reconstructions_trimmed.png  used
 
 ]
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <10.95> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 319.
-
-Overfull \vbox (22.76958pt too high) detected at line 319
- []
-
-[14
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 323.
+ [14
 
 {C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}
 ]
-<outputs/notebook/cluster_grid_fullimg_row_0.png, id=351, 1121.18875pt x 233.87
-375pt>
-File: outputs/notebook/cluster_grid_fullimg_row_0.png Graphic file (type png)
-<use outputs/notebook/cluster_grid_fullimg_row_0.png>
-Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_0.png  used 
-on input line 347.
-(pdftex.def)             Requested size: 187.78923pt x 39.16917pt.
-<outputs/notebook/cluster_grid_fullimg_row_3.png, id=352, 1121.18875pt x 213.79
+<outputs/notebook/cluster_grid_fullimg_row_2.png, id=353, 1121.18875pt x 212.79
+5pt>
+File: outputs/notebook/cluster_grid_fullimg_row_2.png Graphic file (type png)
+<use outputs/notebook/cluster_grid_fullimg_row_2.png>
+Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_2.png  used 
+on input line 351.
+(pdftex.def)             Requested size: 187.78923pt x 35.63892pt.
+<outputs/notebook/cluster_grid_fullimg_row_3.png, id=354, 1121.18875pt x 213.79
 875pt>
 File: outputs/notebook/cluster_grid_fullimg_row_3.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_3.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_3.png  used 
-on input line 347.
+on input line 351.
 (pdftex.def)             Requested size: 187.78923pt x 35.80702pt.
-<outputs/notebook/cluster_grid_fullimg_row_6.png, id=353, 1121.18875pt x 212.79
+<outputs/notebook/cluster_grid_fullimg_row_6.png, id=355, 1121.18875pt x 212.79
 5pt>
 File: outputs/notebook/cluster_grid_fullimg_row_6.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_6.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_6.png  used 
-on input line 347.
+on input line 351.
 (pdftex.def)             Requested size: 187.78923pt x 35.63892pt.
-<outputs/notebook/cluster_grid_fullimg_row_5.png, id=354, 1121.18875pt x 213.79
+<outputs/notebook/cluster_grid_fullimg_row_5.png, id=356, 1121.18875pt x 213.79
 875pt>
 File: outputs/notebook/cluster_grid_fullimg_row_5.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_5.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_5.png  used 
-on input line 347.
+on input line 351.
 (pdftex.def)             Requested size: 176.52232pt x 33.66043pt.
-<outputs/notebook/cluster_grid_fullimg_row_7.png, id=355, 1121.18875pt x 213.79
+<outputs/notebook/cluster_grid_fullimg_row_7.png, id=357, 1121.18875pt x 213.79
 875pt>
 File: outputs/notebook/cluster_grid_fullimg_row_7.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_7.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_7.png  used 
-on input line 347.
+on input line 351.
 (pdftex.def)             Requested size: 176.52232pt x 33.66043pt.
  [15
 
- <./outputs/notebook/cluster_grid_fullimg_row_0.png (PNG copy)> <./outputs/note
+ <./outputs/notebook/cluster_grid_fullimg_row_2.png (PNG copy)> <./outputs/note
 book/cluster_grid_fullimg_row_3.png (PNG copy)> <./outputs/notebook/cluster_gri
 d_fullimg_row_6.png (PNG copy)> <./outputs/notebook/cluster_grid_fullimg_row_5.
 png (PNG copy)> <./outputs/notebook/cluster_grid_fullimg_row_7.png (PNG copy)>]
-<outputs/notebook/center_crop_highlight.png, id=399, 642.4pt x 562.1pt>
+<outputs/notebook/center_crop_highlight.png, id=401, 642.4pt x 562.1pt>
 File: outputs/notebook/center_crop_highlight.png Graphic file (type png)
 <use outputs/notebook/center_crop_highlight.png>
 Package pdftex.def Info: outputs/notebook/center_crop_highlight.png  used on in
-put line 373.
+put line 377.
 (pdftex.def)             Requested size: 196.32687pt x 171.78761pt.
 
-Overfull \vbox (16.53441pt too high) detected at line 373
+Overfull \vbox (16.53441pt too high) detected at line 377
  []
 
 [16
 
  <./outputs/notebook/center_crop_highlight.png (PNG copy)>]
-<outputs/notebook/cluster_grid_row_0.png, id=416, 1137.24875pt x 233.87375pt>
+<outputs/notebook/cluster_grid_row_0.png, id=418, 1137.24875pt x 233.87375pt>
 File: outputs/notebook/cluster_grid_row_0.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_0.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_0.png  used on input
- line 398.
+ line 402.
 (pdftex.def)             Requested size: 187.78923pt x 38.61604pt.
-<outputs/notebook/cluster_grid_row_2.png, id=417, 1137.24875pt x 212.795pt>
+<outputs/notebook/cluster_grid_row_2.png, id=419, 1137.24875pt x 212.795pt>
 File: outputs/notebook/cluster_grid_row_2.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_2.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_2.png  used on input
- line 398.
+ line 402.
 (pdftex.def)             Requested size: 187.78923pt x 35.13562pt.
-<outputs/notebook/cluster_grid_row_3.png, id=418, 1137.24875pt x 213.79875pt>
+<outputs/notebook/cluster_grid_row_3.png, id=420, 1137.24875pt x 213.79875pt>
 File: outputs/notebook/cluster_grid_row_3.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_3.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_3.png  used on input
- line 398.
+ line 402.
 (pdftex.def)             Requested size: 187.78923pt x 35.30136pt.
-<outputs/notebook/cluster_grid_row_5.png, id=419, 1137.24875pt x 213.79875pt>
+<outputs/notebook/cluster_grid_row_5.png, id=421, 1137.24875pt x 213.79875pt>
 File: outputs/notebook/cluster_grid_row_5.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_5.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_5.png  used on input
- line 398.
+ line 402.
 (pdftex.def)             Requested size: 176.52232pt x 33.18413pt.
-<outputs/notebook/cluster_grid_row_7.png, id=420, 1137.24875pt x 213.79875pt>
+<outputs/notebook/cluster_grid_row_7.png, id=422, 1137.24875pt x 213.79875pt>
 File: outputs/notebook/cluster_grid_row_7.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_7.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_7.png  used on input
- line 398.
+ line 402.
 (pdftex.def)             Requested size: 176.52232pt x 33.18413pt.
- [17
+
+Overfull \vbox (10.74599pt too high) detected at line 402
+ []
+
+[17
 
  <./outputs/notebook/cluster_grid_row_0.png (PNG copy)> <./outputs/notebook/clu
 ster_grid_row_2.png (PNG copy)> <./outputs/notebook/cluster_grid_row_3.png (PNG
  copy)> <./outputs/notebook/cluster_grid_row_5.png (PNG copy)> <./outputs/noteb
-ook/cluster_grid_row_7.png (PNG copy)>]
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 45
-1.
+ook/cluster_grid_row_7.png (PNG copy)>] [18
+
+]
+<outputs/notebook/label_cluster_grid_row_0.png, id=485, 321.2pt x 56.21pt>
+File: outputs/notebook/label_cluster_grid_row_0.png Graphic file (type png)
+<use outputs/notebook/label_cluster_grid_row_0.png>
+Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_0.png  used on
+ input line 483.
+(pdftex.def)             Requested size: 187.78923pt x 32.86426pt.
+<outputs/notebook/label_cluster_grid_row_1.png, id=486, 321.2pt x 56.21pt>
+File: outputs/notebook/label_cluster_grid_row_1.png Graphic file (type png)
+<use outputs/notebook/label_cluster_grid_row_1.png>
+Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_1.png  used on
+ input line 483.
+(pdftex.def)             Requested size: 187.78923pt x 32.86426pt.
+<outputs/notebook/label_cluster_grid_row_5.png, id=487, 321.2pt x 56.21pt>
+File: outputs/notebook/label_cluster_grid_row_5.png Graphic file (type png)
+<use outputs/notebook/label_cluster_grid_row_5.png>
+Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_5.png  used on
+ input line 483.
+(pdftex.def)             Requested size: 187.78923pt x 32.86426pt.
+<outputs/notebook/label_cluster_grid_row_7.png, id=488, 321.2pt x 56.21pt>
+File: outputs/notebook/label_cluster_grid_row_7.png Graphic file (type png)
+<use outputs/notebook/label_cluster_grid_row_7.png>
+Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_7.png  used on
+ input line 483.
+(pdftex.def)             Requested size: 176.52232pt x 30.89243pt.
+<outputs/notebook/label_cluster_grid_row_2.png, id=489, 321.2pt x 56.21pt>
+File: outputs/notebook/label_cluster_grid_row_2.png Graphic file (type png)
+<use outputs/notebook/label_cluster_grid_row_2.png>
+Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_2.png  used on
+ input line 483.
+(pdftex.def)             Requested size: 176.52232pt x 30.89243pt.
+ [19
+
+ <./outputs/notebook/label_cluster_grid_row_0.png (PNG copy)> <./outputs/notebo
+ok/label_cluster_grid_row_1.png (PNG copy)> <./outputs/notebook/label_cluster_g
+rid_row_5.png (PNG copy)> <./outputs/notebook/label_cluster_grid_row_7.png (PNG
+ copy)> <./outputs/notebook/label_cluster_grid_row_2.png (PNG copy)>]
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 50
+8.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<outputs/notebook/tsne.png, id=440, 967.81575pt x 852.18375pt>
-File: outputs/notebook/tsne.png Graphic file (type png)
-<use outputs/notebook/tsne.png>
-Package pdftex.def Info: outputs/notebook/tsne.png  used on input line 451.
-(pdftex.def)             Requested size: 307.29028pt x 270.57182pt.
+<outputs/notebook/label_tsne_clusters.png, id=508, 570.933pt x 425.4294pt>
+File: outputs/notebook/label_tsne_clusters.png Graphic file (type png)
+<use outputs/notebook/label_tsne_clusters.png>
+Package pdftex.def Info: outputs/notebook/label_tsne_clusters.png  used on inpu
+t line 508.
+(pdftex.def)             Requested size: 200.59245pt x 149.46727pt.
 
-Overfull \vbox (156.0228pt too high) detected at line 451
+Overfull \vbox (5.45065pt too high) detected at line 508
  []
 
-[18
+[20
 
- <./outputs/notebook/tsne.png>] [19
+ <./outputs/notebook/label_tsne_clusters.png>]
+<outputs/notebook/label_tsne_sensitive.png, id=520, 1076.823pt x 357.4956pt>
+File: outputs/notebook/label_tsne_sensitive.png Graphic file (type png)
+<use outputs/notebook/label_tsne_sensitive.png>
+Package pdftex.def Info: outputs/notebook/label_tsne_sensitive.png  used on inp
+ut line 527.
+(pdftex.def)             Requested size: 221.93332pt x 73.67982pt.
+ [21
+
+ <./outputs/notebook/label_tsne_sensitive.png>] [22
 
 ]
-<outputs/notebook/misgender_1.png, id=487, 326.72063pt x 343.2825pt>
+<outputs/notebook/misgender_1.png, id=592, 326.72063pt x 343.2825pt>
 File: outputs/notebook/misgender_1.png Graphic file (type png)
 <use outputs/notebook/misgender_1.png>
-Package pdftex.def Info: outputs/notebook/misgender_1.png  used on input line 4
-89.
+Package pdftex.def Info: outputs/notebook/misgender_1.png  used on input line 5
+78.
 (pdftex.def)             Requested size: 92.27386pt x 96.95128pt.
-<outputs/notebook/misgender_2.png, id=488, 331.2375pt x 289.83281pt>
+<outputs/notebook/misgender_2.png, id=593, 331.2375pt x 289.83281pt>
 File: outputs/notebook/misgender_2.png Graphic file (type png)
 <use outputs/notebook/misgender_2.png>
-Package pdftex.def Info: outputs/notebook/misgender_2.png  used on input line 4
-89.
+Package pdftex.def Info: outputs/notebook/misgender_2.png  used on input line 5
+78.
 (pdftex.def)             Requested size: 92.27386pt x 80.73691pt.
- [20
+ [23
 
  <./outputs/notebook/misgender_1.png> <./outputs/notebook/misgender_2.png>]
-<outputs/notebook/baddie_on_bound_mislabel.png, id=510, 412.54124pt x 420.06938
+<outputs/notebook/baddie_on_bound_mislabel.png, id=615, 412.54124pt x 420.06938
 pt>
 File: outputs/notebook/baddie_on_bound_mislabel.png Graphic file (type png)
 <use outputs/notebook/baddie_on_bound_mislabel.png>
 Package pdftex.def Info: outputs/notebook/baddie_on_bound_mislabel.png  used on
- input line 512.
+ input line 601.
 (pdftex.def)             Requested size: 90.13802pt x 91.78098pt.
-<outputs/notebook/baddie_2.png, id=511, 352.31625pt x 319.94531pt>
+<outputs/notebook/baddie_2.png, id=616, 352.31625pt x 319.94531pt>
 File: outputs/notebook/baddie_2.png Graphic file (type png)
 <use outputs/notebook/baddie_2.png>
-Package pdftex.def Info: outputs/notebook/baddie_2.png  used on input line 512.
+Package pdftex.def Info: outputs/notebook/baddie_2.png  used on input line 601.
 
 (pdftex.def)             Requested size: 90.13802pt x 81.85591pt.
- [21
+ [24
 
  <./outputs/notebook/baddie_on_bound_mislabel.png> <./outputs/notebook/baddie_2
 .png>]
-<outputs/notebook/young_lady_far.png, id=533, 274.02374pt x 669.2503pt>
+<outputs/notebook/young_lady_far.png, id=638, 274.02374pt x 296.60812pt>
 File: outputs/notebook/young_lady_far.png Graphic file (type png)
 <use outputs/notebook/young_lady_far.png>
 Package pdftex.def Info: outputs/notebook/young_lady_far.png  used on input lin
-e 534.
-(pdftex.def)             Requested size: 79.51083pt x 194.18994pt.
- [22
+e 628.
+(pdftex.def)             Requested size: 90.13802pt x 97.5687pt.
+<outputs/notebook/youngbull.png, id=639, 274.77657pt x 269.50688pt>
+File: outputs/notebook/youngbull.png Graphic file (type png)
+<use outputs/notebook/youngbull.png>
+Package pdftex.def Info: outputs/notebook/youngbull.png  used on input line 628
+.
+(pdftex.def)             Requested size: 90.13802pt x 88.40704pt.
 
- <./outputs/notebook/young_lady_far.png>] [23
+Overfull \vbox (0.2141pt too high) detected at line 628
+ []
 
-] [24
+[25
+
+ <./outputs/notebook/young_lady_far.png> <./outputs/notebook/youngbull.png>] [2
+6
+
+] [27
 
 ]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 602.
+(Font)              <5> on input line 696.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 602.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 696.
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <5> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 602.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 696.
 
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <5> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 602.
- [25
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 696.
+ [28
 
-] [26
+] [29
 
 ]
-<outputs/notebook/sweep.png, id=639, 929.874pt x 351.714pt>
+<outputs/notebook/sweep.png, id=746, 929.874pt x 351.714pt>
 File: outputs/notebook/sweep.png Graphic file (type png)
 <use outputs/notebook/sweep.png>
-Package pdftex.def Info: outputs/notebook/sweep.png  used on input line 628.
+Package pdftex.def Info: outputs/notebook/sweep.png  used on input line 722.
 (pdftex.def)             Requested size: 426.79135pt x 161.43083pt.
- [27
+ [30
 
  <./outputs/notebook/sweep.png>]
-<outputs/notebook/mlp_loss.png, id=648, 999.735pt x 356.532pt>
+<outputs/notebook/mlp_loss.png, id=755, 999.735pt x 356.532pt>
 File: outputs/notebook/mlp_loss.png Graphic file (type png)
 <use outputs/notebook/mlp_loss.png>
-Package pdftex.def Info: outputs/notebook/mlp_loss.png  used on input line 638.
+Package pdftex.def Info: outputs/notebook/mlp_loss.png  used on input line 732.
 
 (pdftex.def)             Requested size: 426.79135pt x 152.20683pt.
 
-Overfull \vbox (3.95871pt too high) detected at line 638
+Overfull \vbox (3.95871pt too high) detected at line 732
  []
 
-[28
+[31
 
  <./outputs/notebook/mlp_loss.png>]
-<outputs/notebook/efficiency_bars.png, id=678, 785.334pt x 351.714pt>
+<outputs/notebook/efficiency_bars.png, id=789, 785.334pt x 351.714pt>
 File: outputs/notebook/efficiency_bars.png Graphic file (type png)
 <use outputs/notebook/efficiency_bars.png>
 Package pdftex.def Info: outputs/notebook/efficiency_bars.png  used on input li
-ne 658.
+ne 752.
 (pdftex.def)             Requested size: 192.0548pt x 86.01236pt.
- [29
+ [32
 
- <./outputs/notebook/efficiency_bars.png>] [30
+ <./outputs/notebook/efficiency_bars.png>] [33
 
-]
-<outputs/notebook/cross_analysis_k.png, id=702, 640.794pt x 351.714pt>
-File: outputs/notebook/cross_analysis_k.png Graphic file (type png)
-<use outputs/notebook/cross_analysis_k.png>
-Package pdftex.def Info: outputs/notebook/cross_analysis_k.png  used on input l
-ine 680.
-(pdftex.def)             Requested size: 192.0548pt x 105.41304pt.
- [31
+] (slides.bbl
 
- <./outputs/notebook/cross_analysis_k.png>] [32
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\translate ' on input line 1.
 
-]
-Overfull \vbox (17.47768pt too high) detected at line 706
- []
-
-[33
-
-] [34
-
-] (slides.bbl) [35
+) [34
 
 ]
 \tf@nav=\write6
@@ -1794,19 +1846,19 @@ Overfull \vbox (17.47768pt too high) detected at line 706
  (slides.aux)
  ***********
 LaTeX2e <2025-11-01>
-L3 programming layer <2026-01-19>
+L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `slides.out' has not changed.
-(rerunfilecheck)             Checksum: A356878D565EC3D524425BF73C27E535;917.
+(rerunfilecheck)             Checksum: 17A8DD148E146B299C106F31ECD518E3;819.
  ) 
 Here is how much of TeX's memory you used:
- 34096 strings out of 467867
- 676964 string characters out of 5418334
- 1245926 words of memory out of 5000000
- 62037 multiletter control sequences out of 15000+600000
- 758535 words of font info for 210 fonts, out of 8000000 for 9000
+ 34526 strings out of 467871
+ 685142 string characters out of 5418376
+ 1254617 words of memory out of 5000000
+ 62452 multiletter control sequences out of 15000+600000
+ 758782 words of font info for 212 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,15n,123p,1005b,1061s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,15n,123p,1005b,1063s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pf
 b><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pf
 b><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pf
@@ -1823,9 +1875,9 @@ pfb><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12
 .pfb><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.
 pfb><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/s
 ymbols/msbm10.pfb>
-Output written on slides.pdf (35 pages, 2700532 bytes).
+Output written on slides.pdf (34 pages, 3737061 bytes).
 PDF statistics:
- 864 PDF objects out of 1000 (max. 8388607)
- 79 named destinations out of 1000 (max. 500000)
- 81345 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 904 PDF objects out of 1000 (max. 8388607)
+ 81 named destinations out of 1000 (max. 500000)
+ 81451 words of extra memory for PDF output out of 89155 (max. 10000000)
 
