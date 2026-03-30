@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="1a1293e8-97b0-45c4-adb4-5108cf96f60b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/report.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Proj396.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Proj396.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/METHODOLOGY.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Project5.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/TODO.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/analysis.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/celeba_explore.ipynb" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/celeba_pca_pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/celeba_pca_pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/celeba_tsne.html" beforeDir="false" afterPath="$PROJECT_DIR$/celeba_tsne.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/hierarchical.py" beforeDir="false" afterPath="$PROJECT_DIR$/hierarchical.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/nn_train_loop.py" beforeDir="false" afterPath="$PROJECT_DIR$/nn_train_loop.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/attr_prevalence.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/celeba_bias_tsne_attractive.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/celeba_bias_tsne_male.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/celeba_bias_tsne_young.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/celeba_cluster_tsne.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/cluster_grid.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/cluster_labels.npy" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/cross_analysis_k.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/dendrogram.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/efficiency_bars.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/kmeans_cluster_grid_fullimg.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/kmeans_representatives.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/kmeans_representatives_fullimg.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/kmeans_sweep.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/mlp_loss.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/mlp_sweep.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/pareto.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/pca_reconstructions.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/pca_scree.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/sample_grid.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/tsne.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/outputs/notebook/tsne_embedding_crop.npy" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.aux" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.aux" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.blg" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.blg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.log" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.out" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.out" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.synctex.gz" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.synctex.gz" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.tex" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.tex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/report.toc" beforeDir="false" afterPath="$PROJECT_DIR$/report/report.toc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.aux" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.aux" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.blg" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.blg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.log" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.log" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.nav" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.nav" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.out" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.out" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.synctex.gz" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.synctex.gz" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.tex" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.tex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.toc" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.toc" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/visualize_dset.py" beforeDir="false" afterPath="$PROJECT_DIR$/visualize_dset.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;chrisortiz-code&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/chrisortiz-code/ML_Final.git&quot;,
+    &quot;accountId&quot;: &quot;5d11a801-0c19-4c6a-83a2-4061ae7f3cf6&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="3BKEpuurL0fhDVy6GNIdYhJQBDQ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.visualize_dset.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/Chris/Proj396/report/outputs/notebook/mlp_loss.png",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "project.propVCSSupport.Mappings",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Chris\Proj396" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Chris\Proj396" />
+      <recent name="C:\Users\Chris\Proj396\report\outputs\notebook" />
+      <recent name="C:\Users\Chris\Proj396\report" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-PY-241.18034.82" />
+        <option value="bundled-python-sdk-975db3bf15a3-2767605e8bc2-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-241.18034.82" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="1a1293e8-97b0-45c4-adb4-5108cf96f60b" name="Changes" comment="" />
+      <created>1774229547550</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774229547550</updated>
+      <workItem from="1774229549011" duration="1580000" />
+      <workItem from="1774309524329" duration="3646000" />
+      <workItem from="1774356515632" duration="4065000" />
+      <workItem from="1774457179662" duration="15610000" />
+      <workItem from="1774625220555" duration="4684000" />
+      <workItem from="1774713528684" duration="10614000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Proj396$visualize_dset.coverage" NAME="visualize_dset Coverage Results" MODIFIED="1774495748286" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

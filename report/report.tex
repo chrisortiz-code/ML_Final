@@ -3,7 +3,7 @@
 %% CelebA Dataset — PCA, K-Means, t-SNE, and Supervised Extension
 %% ============================================================
 
-\documentclass[12pt, letterpaper]{article}
+\documentclass[11pt, letterpaper]{article}
 
 % ── Core typography & layout ──────────────────────────────────
 \usepackage[margin=1in]{geometry}
@@ -31,8 +31,8 @@
 \usepackage{graphicx}
 % Search paths: works whether pdflatex runs from report/ or project root
 \graphicspath{
-  {../outputs/}{../outputs/pca_pipeline/}%   compile from report/
-  {outputs/}{outputs/pca_pipeline/}%          compile from project root
+  {../outputs/}{../outputs/pca_pipeline/}{outputs/notebook/}%        compile from report/
+  {outputs/}{outputs/pca_pipeline/}{report/outputs/notebook/}%       compile from project root
 }
 \usepackage{float}
 \usepackage{subcaption}   % subfigure / subtable
@@ -85,7 +85,7 @@
 % ── Custom commands ───────────────────────────────────────────
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
-\newcommand{\norm}[1]{\left\lVert *1 \right\rVert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
 \newcommand{\X}{\mathbf{X}}
 \newcommand{\W}{\mathbf{W}}
 \newcommand{\Sig}{\mathbf{\Sigma}}
@@ -107,7 +107,7 @@
     \textbf{Clustering and Dimensionality Reduction of Facial Data}\\[4pt]
     \large COSC 3P96 — Machine Learning Project 5
 }
-\author{Author Name(s)}
+\author{Chris Ortiz}
 \date{March 2026}
 
 % ═════════════════════════════════════════════════════════════
@@ -116,18 +116,12 @@
 \tableofcontents
 \newpage
 
-% ─────────────────────────────────────────────────────────────
-\begin{abstract}
-% Summarise the whole project in ~200 words: dataset, methods
-% (PCA, K-Means, t-SNE), key findings from unsupervised analysis,
-% and the supervised extension (neural network + PCA).
-\end{abstract}
-
+% ───────────────────────────────────────────────────────────
 % ─────────────────────────────────────────────────────────────
 \section{Introduction}
 \label{sec:intro}
 
-This project will explore various methods of dimensional reduction within predictive models. We will use the simplified dataset to provide informative visuals, which give insight to bias within the dataset, specifically label bias. Then, we will propose some actions the data distributor can take to limit bias within their set, and thus, improve model's performance when they are trained on it. As a secondary exploration, I was curious as to how feature reduction would affect performance within supervised learning. We evaluate the tradeoff between \textit{accuracy} and robustness, and \textit{efficiency}. These are two competing metrics, better performance will require more computation, so its important to find a good balance between, where we can save training time and still preserve accuracy.
+This project will explore various methods of dimensional reduction within predictive models. We will use the simplified dataset to provide informative visuals, which give insight to bias within the dataset, specifically label bias. Then, we will propose some actions the data distributor can take to limit bias within their set, and thus, improve model's performance when they are trained on it. As a secondary exploration, I was curious as to how feature reduction would affect performance on supervised learning tasks. We evaluate the tradeoff between \textit{accuracy} and robustness, and \textit{efficiency}. These are two competing metrics, better performance will require more computation, so its important to find a good balance between, where we can save training time and still preserve accuracy.
 % Contextualise dimensionality reduction and clustering in ML.
 % State the research questions and contributions.
 % Briefly preview the two-part structure of the report.
@@ -135,7 +129,14 @@ This project will explore various methods of dimensional reduction within predic
 % ─────────────────────────────────────────────────────────────
 \section{Dataset}
 \label{sec:dataset}
-I used the CelebA dataset, which is a set of celebrity faces as images, paired with facial features as string metadata. The images are 178 by 218, along with 40 features to describe the image, such as \textit{Male, smiling,} or \textit{Attractive}.
+I used the CelebA dataset, which is a set of celebrity faces as images, paired with facial features as string metadata. The images are 178 $\times$ 218, along with 40 features to describe the image, such as \textit{male, smiling,} or \textit{attractive}. A random sample of images from the training split is shown in \cref{fig:sample_grid}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{sample_grid.png}
+    \caption{Random sample of CelebA training images. The diversity in pose, lighting, age, and background illustrates the richness of the dataset and the challenge it poses for unsupervised clustering.}
+    \label{fig:sample_grid}
+\end{figure}
 % Describe the CelebA dataset: scale, image dimensions,
 % attribute labels, train/val/test split, any preprocessing
 % (resizing, flattening, normalisation) applied before analysis.
@@ -148,9 +149,14 @@ To prepare the data, we performed a reduction to the image size, in aim to limit
 \subsection{Exploratory Data Analysis}
 
 
-Observing the dataset, we can see thata there are various frequency of the classified attributes. We plotted the prevalence of each attribute in *FIGURE*. 
- 
-% Sample images, class distribution, raw pixel statistics.
+The 40 binary attributes are highly imbalanced in their prevalence, as shown in \cref{fig:attr_prevalence}. Several attributes such as \textit{No Beard} and \textit{Young} appear in over 75\% of images, while others like \textit{Bald} or \textit{Wearing Necktie} appear in under 5\%. This skew means that clustering on attribute vectors will be dominated by the most common labels, and metrics computed on rare attributes carry high variance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{attr_prevalence.png}
+    \caption{Prevalence of each of the 40 binary CelebA attributes in the training split. Attributes with prevalence above 75\% or below 10\% are highlighted, indicating significant label imbalance.}
+    \label{fig:attr_prevalence}
+\end{figure}
 
 - -
 \section*{Principal Component Analysis (PCA)}
@@ -194,7 +200,7 @@ The fraction of total variance retained is:
 \section{Part I — Unsupervised Learning}
 \label{sec:part1}
 
-We will implement 2 unsupervised approaches on the compressed data. This can be beneficial for clustering, giving associations to different 'types of faces'.  Furthermore, when dimension is reduced to a practical scale, like 2D, we can visualize these clusters and see how they relate and differ. This allows us to make insight on label bias within the dataset (SEE *REF*).
+We will implement 2 unsupervised approaches on the compressed data. This can be beneficial for clustering, giving associations to different 'types of faces'.  Furthermore, when dimension is reduced to a practical scale, like 2D, we can visualize these clusters and see how they relate and differ. This allows us to make insight on label bias within the dataset (see \cref{subsec:results1}).
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     % - - - - - - - - - - - - - - - - - - - 
@@ -274,10 +280,23 @@ We will implement 2 unsupervised approaches on the compressed data. This can be 
         
         \subsubsection{Clustered Results}
         
-        Running clustering on $k=8$, we observed that the majority of separation and classification was based on the premise of background colour. *SEE FIG* 
-        
-        So, to combat this fact, we analyzed the 30 x 30 subsection in the center, aiming to find semantic structure pertaining to just the facial data, rather than the noise surrounding them. On the subsection, we reran PCA, to further reduce the dimension, and then clustered on this dataset instead. The results are interesting. We can see a cluster representing \textit{round faces, blonde hair, dark hair, hair and makeup done, pointy nose, and more}. This shows that K-means can find correlation between images, especially with appropriate preprocessing.
-        % Results, cluster assignments, representative images per cluster.
+        Running clustering on $k=8$ over full $56\times46$ images, we observed that the majority of separation was driven by background colour rather than facial structure, as shown in \cref{fig:kmeans_fullimg}. Clusters grouped images by whether the background was light (Row 4), or dark (Row 8) — focusing less on by any facial attribute.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.58\linewidth]{kmeans_cluster_grid_fullimg.png}
+            \caption{K-Means $k=8$ applied to full-image PCA features. Clusters are organised primarily by background colour, demonstrating that raw pixel features are dominated by non-facial variation.}
+            \label{fig:kmeans_fullimg}
+        \end{figure}
+
+        To address this, we restricted the feature extraction to a $30\times30$ centre crop, isolating the facial region and removing background noise. PCA was refit on these cropped features before clustering. The resulting clusters, shown in \cref{fig:cluster_grid}, exhibit clear semantic groupings: distinct clusters correspond to visible traits such as blonde hair (Row 5), dark skin (Row 0), heavy makeup (Row 3), beards, and rounded vs.\ angular facial structure (Row 2 vs Row 7). This demonstrates that K-Means can recover meaningful structure when the input features are appropriately preprocessed.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.58\linewidth]{cluster_grid.png}
+            \caption{K-Means $k=8$ applied to PCA features of the $30\times30$ centre-cropped face region. Each row shows representative images from one cluster, revealing semantically coherent groupings by facial appearance.}
+            \label{fig:cluster_grid}
+        \end{figure}
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     \subsection{Hierarchical Clustering}
@@ -286,18 +305,109 @@ We will implement 2 unsupervised approaches on the compressed data. This can be 
     % Agglomerative clustering with Ward linkage applied to PCA-reduced features.
 
         \subsubsection{Linkage Methods}
-        % Comparison of single, complete, average, and Ward linkage.
-        % Ward minimises within-cluster variance at each merge step — preferred
-        % for compact, roughly equal-sized clusters.
+
+        Ward linkage was used, which at each step merges the pair of clusters
+        whose union minimises the increase in total within-cluster variance.
+        Compared to single linkage (prone to chaining) or complete linkage
+        (prone to outlier sensitivity), Ward tends to produce compact,
+        roughly equal-sized clusters and is generally preferred for
+        high-dimensional feature data.
 
         \subsubsection{Dendrogram Analysis}
-        % Dendrogram structure: how to read cut height, number of flat clusters.
-        % Sub-sample to N_HC=300 for tractability; dendrogram.png output.
-        % 4-panel figure: dendrogram, cluster assignments, representative images.
+
+        Hierarchical clustering was applied to a sub-sample of $N=300$ points
+        (Ward linkage), producing the dendrogram in \cref{fig:dendrogram}.
+        Cutting at $k=8$ flat clusters yields the size distribution in
+        \cref{tab:hc_sizes}.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{dendrogram.png}
+            \caption{Ward agglomerative dendrogram on $N=300$ face-crop PCA
+            features. The horizontal dashed line marks the cut height for
+            $k=8$ flat clusters. Branches are coloured by the cluster they
+            feed into.}
+            \label{fig:dendrogram}
+        \end{figure}
+
+        \paragraph{Cophenetic correlation.}
+        The cophenetic correlation coefficient measures how faithfully the
+        dendrogram preserves the original pairwise distances: a value near 1
+        means every merge height closely matches the true inter-point
+        distance, while values below $\sim 0.75$ indicate meaningful
+        distortion.  The computed value of $\mathbf{0.3988}$ is well below
+        this threshold, which is expected for high-dimensional face data
+        that forms a continuum rather than discrete blobs.  It means the
+        tree is a \emph{coarse} summary of the distance structure — useful
+        for revealing broad groupings but not a precise map of the
+        feature space.
+
+        \paragraph{Cluster size distribution.}
+        The flat $k=8$ cut produces a notably imbalanced partition, as shown
+        in \cref{tab:hc_sizes}.  Two clusters contain only 6 and 18 points
+        respectively, while the two largest hold 64 and 66.  This asymmetry
+        is characteristic of Ward linkage on data without strong natural
+        partitions: the algorithm first merges the tightest local groups
+        (producing small, dense clusters) before absorbing the remaining
+        broad mass into large clusters.  By contrast, K-Means at $k=8$
+        produces a far more balanced split (range: 421--824), because it
+        explicitly optimises for compact, equal-volume Voronoi cells.
+
+        \begin{table}[H]
+            \centering
+            \caption{HC (Ward) flat cluster sizes at $k=8$, $N=300$ sub-sample.}
+            \label{tab:hc_sizes}
+            \begin{tabular}{lcccccccc}
+                \toprule
+                Cluster & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+                \midrule
+                Size    & 6 & 32 & 18 & 22 & 64 & 49 & 43 & 66 \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+
+        \paragraph{Clustering evaluation metrics.}
+        \cref{tab:clust_eval} reports intrinsic and extrinsic quality metrics
+        across PCA compression levels $k$, with K-Means fixed at 8 clusters.
+        Silhouette scores are low throughout (peak 0.133 at $k=10$, declining
+        to 0.078 at $k=100$), consistent with the continuous nature of face
+        appearance.  Davies-Bouldin rises with $k$, indicating that higher
+        compression produces less well-separated centroids.  ARI and NMI
+        against both \textit{Male} and \textit{Smiling} are near zero across
+        all conditions, meaning the K-Means clusters do not align with these
+        binary attribute labels — the clusters capture visual texture and
+        facial structure, not semantic attributes as defined by the annotators.
+
+        \begin{table}[H]
+            \centering
+            \caption{Clustering evaluation at $k=8$ K-Means across PCA compression levels.
+            Silhouette $\uparrow$, Davies-Bouldin $\downarrow$, ARI/NMI $\uparrow$.}
+            \label{tab:clust_eval}
+            \begin{tabular}{rrrrrr}
+                \toprule
+                PCA $k$ & Silhouette & Davies-Bouldin & ARI (Male) & ARI (Smiling) & NMI (Male) \\
+                \midrule
+                10  & 0.1327 & 1.9071 & 0.0058 & 0.0007 & 0.0126 \\
+                25  & 0.0961 & 2.2904 & 0.0061 & 0.0008 & 0.0129 \\
+                50  & 0.0870 & 2.4755 & 0.0053 & 0.0006 & 0.0129 \\
+                100 & 0.0780 & 2.6429 & 0.0058 & 0.0008 & 0.0120 \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     \subsection{t-SNE Visualisation}
     \label{subsec:tsne}
+
+    \cref{fig:tsne} shows the 2-D t-SNE embedding of the PCA-100 face-crop features, coloured by K-Means cluster assignment. Points that are close together were similar in the original feature space, so the spatial layout reflects the clustering structure. Visually coherent regions of the same colour indicate that K-Means found clusters with genuine geometric separation in the high-dimensional space, not just arbitrary partitions.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.82\linewidth]{tsne.png}
+        \caption{t-SNE embedding ($N=1{,}000$, perplexity$=30$) of the PCA-100 face-crop features, coloured by K-Means cluster label ($k=8$). Spatially coherent colour regions indicate that the K-Means clusters correspond to genuine structure in the feature space.}
+        \label{fig:tsne}
+    \end{figure}
+
     % ── What t-SNE is ────────────────────────────────────────────────────────
     % t-SNE (t-Distributed Stochastic Neighbour Embedding, van der Maaten &
     % Hinton 2008) is a non-linear dimensionality reduction technique designed
@@ -334,18 +444,98 @@ We will implement 2 unsupervised approaches on the compressed data. This can be 
     \subsection{Visual Evaluation}
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-    \subsection{Results and Discussion — Part I}
+    \subsection{Results and Discussion — Bias in the Dataset}
     \label{subsec:results1}
     
     
-    When data is reduced to 2 dimensions, and the order of the data is preserved, (similar points in high-D are close in 2D), we can begin to see relations as well as some inconsistencies in the dataset. For example, in *REF*, we see an image of a woman, who is classified as a man by the label. This was enabled by being able to see where classifications meshed and looking along the boundary where Male and not male attributes changed. We also analyzed other sensitive data points such as, \"attractive\", or \"young\", to look for similar inconsistencies. We see a distinct separation between those who were awarded the attractive attribute and those who aren't. Then we can find someone who is clearly attractive, but was not given that label *REF*. Similar for the other attributes . *REF*
-    % Cluster quality metrics (silhouette, Davies–Bouldin),
-    % visual inspection, interpretation of cluster semantics.
+    When data is reduced to 2 dimensions with neighbourhood structure preserved,
+    we can inspect the boundary between labelled groups and identify
+    inconsistencies. By colouring the t-SNE embedding by the \textit{Male}
+    attribute and examining points near the decision boundary, we found
+    individuals whose appearance is inconsistent with their assigned label.
+    \cref{fig:misgender} shows two such cases: women labelled as
+    \textit{Male} in the dataset.  These errors are not random noise —
+    both individuals share short hair, which appears to be the primary
+    visual cue the annotators relied on.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.48\linewidth]{misgender_1.png}\hfill
+        \includegraphics[width=0.48\linewidth]{misgender_2.png}
+        \caption{Two CelebA images labelled \textit{Male} that are visually
+        female. Both subjects have short hair, suggesting the annotation
+        reflects a hairstyle bias rather than accurate gender labelling.}
+        \label{fig:misgender}
+    \end{figure}
+
+    We examined the \textit{Attractive} attribute under the same lens.
+    The embedding shows a strong spatial separation between labelled and
+    unlabelled individuals. \cref{fig:baddies} shows two individuals who
+    sit deep within the \textit{Attractive} cluster yet were not awarded
+    the label — a clear annotation error driven by annotator subjectivity.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.48\linewidth]{baddie_on_bound_mislabel.png}\hfill
+        \includegraphics[width=0.48\linewidth]{baddie_2.png}
+        \caption{Two CelebA images not labelled \textit{Attractive} despite
+        sitting within the attractive cluster in attribute space. Both
+        individuals appear visually attractive, suggesting inconsistent
+        annotation rather than a genuine negative label.}
+        \label{fig:baddies}
+    \end{figure}
+
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.45\linewidth]{young_lady_far.png}
+        \caption{A young woman placed deep within the \textit{Young} cluster
+        (violet) in attribute space but labelled \textit{Not Young} (gold).
+        Her position far from the class boundary suggests a clear annotation
+        error rather than a borderline case.}
+        \label{fig:young_mislabel}
+    \end{figure}
+
+    \subsection{Mitigating Label Bias}
+    \label{subsec:bias_mitigation}
+
+    The misgendering examples above are a direct consequence of how the
+    CelebA annotations were collected: crowd-sourced single-annotator labels
+    with no quality control.  Several practical strategies exist to reduce
+    this class of bias.
+
+    \textbf{Annotation committee.}
+    Rather than a single annotator per image, each label could be assigned
+    by a small committee (e.g.\ 3--5 annotators) drawn from a demographically
+    diverse pool.  This distributes subjective judgements and reduces the
+    influence of any individual's cultural or aesthetic assumptions — for
+    instance, the conflation of short hair with male gender.
+
+    \textbf{Majority voting.}
+    When multiple annotations are collected, the final label is determined
+    by majority vote.  Labels that fail to reach a supermajority threshold
+    (e.g.\ 4 of 5 annotators in agreement) can be flagged as ambiguous and
+    either excluded from training or treated as a soft label, reducing the
+    model's confidence penalty for genuinely borderline cases.
+
+    \textbf{Attribute re-definition.}
+    Subjective attributes such as \textit{Attractive} are inherently
+    ill-defined and annotator-dependent.  Replacing them with objectively
+    measurable proxies (e.g.\ facial symmetry score, skin smoothness) or
+    removing them from the label set entirely reduces the risk of encoding
+    cultural biases as ground truth.
+
+    \textbf{Bias auditing via dimensionality reduction.}
+    The t-SNE visualisation used in this work is itself a practical bias
+    auditing tool.  By projecting to 2-D and colouring by a sensitive
+    attribute, label inconsistencies become directly visible at the
+    class boundary without requiring manual review of every image.
+    Datasets could routinely include such a visualisation as part of
+    their release documentation.
 
 % ─────────────────────────────────────────────────────────────
 \section{Part II — PCA as a Preprocessing Stage for Supervised Learning}
 \label{sec:part2}
-Additoinally, we want to try pca on supervised learning to see how we can balance efficiency and accuracy. 
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     \subsection{Motivation}
@@ -383,24 +573,121 @@ Additoinally, we want to try pca on supervised learning to see how we can balanc
     \label{subsec:sup_method}
 
         \subsubsection{MLP Architecture (NumPy, from Scratch)}
-        % Primary file: neural_net_numpy.py
-        % 2-hidden-layer fully-connected network: input → 256 → 256 → 1.
-        % Activations: ReLU (hidden), Sigmoid (output).
-        % Initialisation: He (Kaiming) for ReLU layers.
-        % Loss: Binary Cross-Entropy.  Optimiser: SGD with fixed learning rate.
-        % Target attribute: Smiling.  Splits: 10k train / 2k val / 2k test.
+
+        The classifier is a fully-connected multilayer perceptron implemented
+        entirely in NumPy (\texttt{NN\_Numpy.py}), with no automatic
+        differentiation.  The network has the following fixed structure:
+        %
+        \[
+          \underbrace{d_{\text{in}}}_{\text{input}} \;\to\;
+          \underbrace{256}_{\text{hidden}_1} \;\to\;
+          \underbrace{256}_{\text{hidden}_2} \;\to\;
+          \underbrace{1}_{\text{output}}
+        \]
+        %
+        where $d_{\text{in}}$ is the only quantity that varies across
+        experimental conditions (see below).  The two hidden layers use ReLU
+        activations; the output neuron uses a sigmoid to produce a probability
+        in $[0,1]$.  Weights are initialised with He (Kaiming) initialisation,
+        $\mathbf{W} \sim \mathcal{N}(0,\, 2/d_{\text{in}})$, which is the
+        theoretically motivated choice for ReLU networks.
+
+        Training minimises binary cross-entropy (BCE) loss:
+        %
+        \[
+          \mathcal{L}_{\text{BCE}} = -\frac{1}{B}\sum_{i=1}^{B}
+          \bigl[y_i \log \hat{p}_i + (1-y_i)\log(1-\hat{p}_i)\bigr]
+        \]
+        %
+        via mini-batch SGD with a fixed learning rate $\eta = 5\times 10^{-4}$
+        and batch size $B = 128$.  Gradients are computed by hand through
+        manual backpropagation; the combined BCE$+$sigmoid gradient at the
+        output logit $z$ simplifies to $(\hat{p} - y)/B$, avoiding a
+        numerically unstable intermediate division.  Training runs for up to
+        20 epochs with L2 regularisation strength $\lambda = 10^{-4}$.
+
+        \paragraph{Overfitting detection.}
+        Rather than a fixed epoch budget, training uses a rolling-window
+        statistical stopping criterion (\texttt{Overfitting.py}).
+        At the end of each epoch $t$, the detector checks whether the current
+        validation loss $\mathcal{L}_{\text{val}}^{(t)}$ exceeds a
+        time-decaying threshold computed from the last $w = 5$ validation losses:
+        %
+        \[
+          \mathcal{L}_{\text{val}}^{(t)} >
+          \mu_w + s \cdot \sigma_w \cdot \sqrt{\frac{t_0}{t+1}}
+        \]
+        %
+        where $\mu_w$ and $\sigma_w$ are the mean and standard deviation of
+        the previous $w$ validation losses, $s = 2.0$ is a sensitivity scale,
+        and the decay term $\sqrt{t_0/(t+1)}$ (with $t_0 = 10$) makes the
+        threshold strict early in training—when variance is high—and gradually
+        relaxes it as the loss stabilises.  No check is made before epoch
+        $t_0 = 10$ to allow the network time to leave its initialisation region.
+        When the condition fires, the weights are rolled back to the
+        best-validation-loss checkpoint seen so far, and training terminates.
+        Runs that complete all 20 epochs without triggering are marked as
+        full runs in the convergence plots.
 
         \subsubsection{Experimental Design}
-        % Conditions: raw pixels ($k=0$, dim=3072) vs.\ PCA-$k$ for
-        %   $k \in \{25, 50, 100, 200, 500\}$.
-        % Fixed random seed; identical hyperparameters across all conditions.
-        % Only the input dimensionality (and therefore first-layer weight count)
-        % changes between conditions.
+
+        The target is the binary \textit{Smiling} attribute.  Images are
+        resized to $32\times 32$ pixels and flattened, yielding a raw-pixel
+        feature vector of dimension $32 \times 32 \times 3 = 3{,}072$.
+        Data is drawn from the standard CelebA splits:
+        10{,}000 training images, 2{,}000 validation, and 2{,}000 test.
+
+        We sweep six input-dimensionality conditions:
+        %
+        \[
+          k \;\in\; \{0,\; 25,\; 50,\; 100,\; 200,\; 500\}
+        \]
+        %
+        where $k = 0$ denotes the raw-pixel baseline ($d_{\text{in}} = 3{,}072$)
+        and $k > 0$ means the top-$k$ PCA components are used
+        ($d_{\text{in}} = k$).  PCA is fitted \emph{only} on the training
+        split and then applied to validation and test, preventing any leakage
+        of test statistics into the projection.
+
+        All six conditions use identical hyperparameters, the same random seed
+        (42), and the same network depth and width.  The only quantity that
+        differs is $d_{\text{in}}$, and consequently the weight count of the
+        first linear layer ($d_{\text{in}} \times 256$).
 
         \subsubsection{Evaluation Metrics}
-        % Classification accuracy, F1-score, AUC-ROC (trapezoidal rule).
-        % Convergence: loss and accuracy curves per epoch.
-        % Efficiency: wall-clock training time per epoch; speedup vs.\ raw baseline.
+
+        Three metrics are reported on the held-out test set for each condition.
+
+        \textbf{Accuracy} is the fraction of correctly classified examples:
+        \[
+          \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+        \]
+        It is interpretable and appropriate here since the \textit{Smiling}
+        attribute is roughly balanced ($\sim$50\% positive rate).
+
+        \textbf{F1 score} is the harmonic mean of precision and recall:
+        \[
+          F_1 = \frac{2\,TP}{2\,TP + FP + FN}
+        \]
+        It penalises models that achieve high accuracy by favouring one class,
+        providing a more complete picture than accuracy alone when the
+        decision boundary shifts with compression level.
+
+        \textbf{Confusion matrix} gives the full breakdown of TP, TN, FP, and
+        FN at the 0.5 decision threshold, allowing direct inspection of
+        whether errors are concentrated in false positives or false negatives.
+        A confusion matrix is reported for each $k$ condition.
+
+        For convergence, training loss and validation accuracy are tracked
+        per epoch.  For efficiency, per-epoch wall-clock time is recorded
+        and expressed as a speedup factor relative to the raw-pixel baseline
+        ($k=0$), and an efficiency score is defined as accuracy retained
+        divided by relative training cost:
+        \[
+          \text{Efficiency} = \frac{\mathrm{Acc}(k) / \mathrm{Acc}(0)}{t(k) / t(0)}
+        \]
+        A score above 1 means the model retains more accuracy than it
+        sacrifices in training time relative to the baseline.
 
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -408,92 +695,130 @@ Additoinally, we want to try pca on supervised learning to see how we can balanc
     \label{subsec:sup_results}
 
         \subsubsection{Accuracy--Compression Trade-off Curve}
-        % Primary result: plot accuracy, F1, and AUC-ROC vs.\ $k$.
-        % Table comparing all metrics across raw-pixel and PCA-$k$ conditions.
-        % Identify the $k_\star = \argmax_k \mathrm{Acc}(k)$.
-        % Key question: does performance \emph{increase} from $k=0$ to some
-        % intermediate $k$ before declining?  If so, PCA functions as a
-        % regulariser (noise removal), not merely as a compressor.
+
+        \cref{fig:mlp_sweep} shows test accuracy and per-epoch training time
+        across all six conditions.  Accuracy peaks at $k=100$, which retains
+        approximately 90\% of the raw-pixel baseline accuracy while training
+        substantially faster.  Higher values ($k=200,\,500$) do not improve
+        further and in fact perform slightly worse, suggesting the additional
+        components introduce noise rather than discriminative signal.  Lower
+        values ($k \leq 50$) lose too much information and underfit.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{sweep.png}
+            \caption{Test accuracy and per-epoch training time for each PCA
+            compression level~$k$. $k=100$ achieves the best accuracy while
+            already benefiting from significant compression; higher $k$ does
+            not improve performance.}
+            \label{fig:mlp_sweep}
+        \end{figure}
 
         \subsubsection{Convergence Analysis}
-        % Loss and validation-accuracy curves per condition.
-        % Does lower $k$ converge faster (fewer gradient steps to plateau)?
-        % Report epochs to reach 90\% of final accuracy for each condition.
+
+        \cref{fig:mlp_loss} shows training loss and validation accuracy curves
+        for each $k$ value.  The raw-pixel baseline ($k=0$) converges steadily
+        over the full 20 epochs.  $k=100$ closely tracks the baseline on
+        validation accuracy and in some epochs exceeds it, reflecting the
+        regularising effect of discarding low-variance noise dimensions before
+        training.  Notably, $k=500$ converges more slowly and to a lower final
+        validation accuracy than $k=100$, confirming that retaining too many
+        components is not beneficial.  Runs where the overfitting detector
+        triggered early are marked with $\times$ at their final epoch.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{mlp_loss.png}
+            \caption{Training loss (left) and validation accuracy (right) per
+            epoch for all PCA~$k$ conditions. $k=100$ matches the raw-pixel
+            baseline closely on minimzing loss. $k=50$ performs well in accuracy, even with a lot of reduced features. $k=500$ lags behind
+            despite its larger input dimension. $\times$ markers indicate
+            early stopping triggered by the overfitting detector.}
+            \label{fig:mlp_loss}
+        \end{figure}
 
         \subsubsection{Accuracy--Efficiency Trade-off}
         \label{subsubsec:acc_efficiency}
-        % This section quantifies the \emph{cost} of the accuracy achieved
-        % at each $k$ — not just whether accuracy is high, but whether it is
-        % high \emph{relative to} the computational budget consumed.
-        %
-        % Metrics reported:
-        %   (a) Wall-clock time per epoch (seconds); total training time.
-        %   (b) Speedup factor: t(k=0) / t(k) — how many times faster than
-        %       the raw-pixel baseline.
-        %   (c) Accuracy retained: Acc(k) / Acc(k=0) — fraction of baseline
-        %       performance preserved.
-        %   (d) Efficiency score: [Acc(k) / Acc(k=0)] / [t(k) / t(k=0)]
-        %       — accuracy retained per unit of relative training cost.
-        %       A score > 1 means the model retains more accuracy than it
-        %       spends in training time (relative to baseline).
-        %
-        % Visualisation: scatter plot with training time on the x-axis and
-        % test accuracy on the y-axis; each point is labelled with its $k$.
-        % Points closer to the top-left corner dominate (Pareto-optimal).
-        % The raw-pixel baseline ($k=0$) anchors the right edge.
-        %
-        % Expected finding: moderate $k$ (e.g.\ 50--100) lies on or near
-        % the Pareto frontier — nearly matching raw-pixel accuracy at a
-        % fraction of the training cost.
+
+        \cref{fig:efficiency_bars} quantifies the cost of each condition
+        relative to the raw-pixel baseline.  All PCA conditions achieve
+        roughly a $10\times$ speedup in per-epoch training time due to the
+        dramatically smaller first-layer weight matrix.  $k=100$ is the clear
+        Pareto-optimal choice: it retains $\sim\!90\%$ of baseline accuracy
+        while sharing the same $\sim\!10\times$ speedup as the more aggressive
+        compressions.  The efficiency score — accuracy retained divided by
+        relative training cost — is highest at $k=100$, meaning it delivers
+        the most accuracy per unit of compute.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{efficiency_bars.png}
+            \caption{Efficiency comparison across PCA~$k$ conditions.
+            All compressed models achieve approximately $10 - 12\times$ speedup
+            over the raw-pixel baseline. $k=100$ retains $\sim\!90\%$ of
+            baseline accuracy, giving it the highest efficiency score.}
+            \label{fig:efficiency_bars}
+        \end{figure}
+
+        \cref{fig:mlp_confusion} shows the per-$k$ confusion matrices on the
+        held-out test set.  All conditions produce low false-positive and
+        false-negative rates, with the $k=100$ matrix being the most
+        balanced — true-positive and true-negative counts are both high,
+        confirming that the model is not simply predicting the majority class.
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=\linewidth]{mlp_confusion.png}
+            \caption{Confusion matrices for each PCA~$k$ condition on the
+            Smiling test set ($2 \times 2$, TP/FP/FN/TN).  $k=100$ achieves
+            the best balance of true positives and true negatives, with
+            $k=0$ (raw pixels) showing only marginal improvement at a
+            $\sim\!10\times$ training-time cost.}
+            \label{fig:mlp_confusion}
+        \end{figure}
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    \subsection{Cross-Analysis: PCA Compression Across Both Tasks}
+
+    \cref{fig:cross_analysis} plots the unsupervised silhouette score and
+    supervised test accuracy on the same axis across shared $k$ values,
+    revealing whether PCA compression serves both tasks equally.
+    The silhouette scores are low throughout (peak $\approx 0.075$), which
+    reflects the nature of face data: images form a continuum rather than
+    discrete clusters, so weak silhouette is expected and not a failure of
+    the method.  Despite this, the supervised accuracy peaks clearly at
+    $k=100$, confirming that the PCA subspace retains discriminative
+    structure even when cluster geometry is diffuse.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.88\linewidth]{cross_analysis_k.png}
+        \caption{Silhouette score (unsupervised, left axis) and MLP test
+        accuracy (supervised, right axis) plotted against PCA~$k$.
+        Silhouette remains low across all~$k$ due to the continuous nature
+        of face appearance, while classification accuracy peaks at $k=100$.}
+        \label{fig:cross_analysis}
+    \end{figure}
+
     \subsection{Discussion and Conclusions — Part II}
     \label{subsec:sup_discussion}
-    % Interpret the results in light of the hypotheses stated in
-    % Section~\ref{subsec:sup_motivation}.
-    %
-    % Key discussion points:
-    %   1. The accuracy--compression trade-off: is there a $k_\star$ where
-    %      PCA improves over raw-pixel performance (regularisation regime)?
-    %      Or does accuracy decrease monotonically from $k=0$?
-    %
-    %   2. The accuracy--efficiency trade-off (Section~\ref{subsubsec:acc_efficiency}):
-    %      which $k$ is Pareto-optimal — i.e.\ achieves the best accuracy
-    %      per unit of training time?  This is the practically relevant
-    %      question: in a resource-constrained setting, what compression
-    %      level should a practitioner choose?
-    %
-    %   3. Dataset compression as a tool: PCA reduces the input matrix size
-    %      by a factor of $d/k$ (e.g.\ $3072/50 = 61\times$).  Discuss
-    %      the implications for storage, data transmission, and inference
-    %      latency in addition to training time.
-    %
-    %   4. When does PCA hurt? Aggressive compression ($k \ll k_\star$)
-    %      discards discriminative variance; the model underfits.
-    %
-    %   5. Limitations: linear PCA, fixed MLP architecture, single attribute
-    %      target, single dataset.  Results may not generalise to deeper
-    %      networks or richer label sets.
-
+	PCA certainly provides an efficiency boost to supervised learning, and it can retain most of the accuracy than using the full dataset, seen by $k=50m$ and $100$. Suprisingly, accuracy can even degrade if we increase k too high. It is important to choose a small enough k to not mix up data features unnecessarily, like what happens with larger k, and also to cut enough noise out. 
 % ─────────────────────────────────────────────────────────────
 \section{Overall Conclusions}
 \label{sec:conclusions}
-% Synthesise findings across both parts.
-% Broader take-aways about PCA as a general tool.
-% Future directions (autoencoders, UMAP, deeper architectures).
 
+PCA-based dimensionality reduction proved useful across every stage of this project.
+For unsupervised clustering, projecting face-crop images into a low-dimensional PCA
+subspace gave K-Means and hierarchical clustering cleaner geometry to work with,
+producing visually coherent groupings by facial appearance that raw pixels could not.
+t-SNE made the visualisation tractable and exposed label-inconsistent outliers that would have been invisible in
+the original pixel space — a practical tool for auditing dataset bias.
+For the supervised MLP, PCA delivered roughly a $10+\times$ speedup in training time
+while $k=100$ retained approximately $90\%$ of raw-pixel accuracy, making it the
+clear optimal choice.
+Across all three uses, the right value of $k$ mattered: too small and discriminative
+information is lost; too large and noise is reintroduced, degrading both cluster
+quality and classification accuracy.
 % ─────────────────────────────────────────────────────────────
-\appendix
-
-\section{Additional Figures}
-\label{app:figures}
-% Overflow plots: extra t-SNE perplexity sweeps, reconstruction grids, etc.
-
-\section{Hyperparameter Tables}
-\label{app:hyperparams}
-% Full grid-search results or fixed hyperparameter choices.
-
 % ─────────────────────────────────────────────────────────────
-\bibliography{report/references}
-
 \end{document}

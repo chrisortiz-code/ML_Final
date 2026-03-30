@@ -38,7 +38,7 @@ from tsne import TSNE
 # ── Defaults ──────────────────────────────────────────────────────────────────
 
 DATA_DIR  = "C:\\Users\\Chris\\OneDrive\\Brock\\Y3\\S2\\396\\Project\\celeba_data"
-OUT_DIR       = './outputs/pca_pipeline'
+OUT_DIR       = 'report/outputs/pca_pipeline'
 N_IMAGES      = 5000    # images loaded for PCA + KMeans
 N_TSNE        = 1000    # subset used for t-SNE (O(N^2) per iter)
 IMG_SIZE      = 64      # resize → 32×32×3 = 3 072 pixel dims

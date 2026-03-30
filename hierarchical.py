@@ -259,24 +259,24 @@ def plot_dendrogram(
 
     # ── Optional: colour by flat cluster ─────────────────────────────────
     if n_clusters is not None:
-        labels    = cut_tree(Z, N, n_clusters)
-        leaf_clr  = plt.get_cmap('tab10', n_clusters)
-        # Map each leaf to its cluster colour
-        leaf_color = {leaf: leaf_clr(labels[leaf]) for leaf in range(N)}
+        labels   = cut_tree(Z, N, n_clusters)
+        leaf_clr = plt.get_cmap('tab10', n_clusters)
 
-        # Propagate colour upwards: an internal node gets a colour only if
-        # ALL its leaves share the same cluster, else use grey.
-        def subtree_color(node):
-            if node < N:
-                return leaf_color[node]
-            ca = subtree_color(int(Z[node - N, 0]))
-            cb = subtree_color(int(Z[node - N, 1]))
-            return ca if ca == cb else (0.5, 0.5, 0.5, 1.0)
+        # Assign every node (leaf or internal) the colour of the flat cluster
+        # that contains its leftmost leaf.  This propagates the colour *down*
+        # from the k branch-roots so the full tree is coloured, not just the
+        # region below the cut line.
+        def leftmost_leaf(node):
+            while node >= N:
+                node = int(Z[node - N, 0])
+            return node
 
         node_color = {}
+        for node in range(N):
+            node_color[node] = leaf_clr(labels[node])
         for step in range(N - 1):
             node = N + step
-            node_color[node] = subtree_color(node)
+            node_color[node] = leaf_clr(labels[leftmost_leaf(node)])
     else:
         labels     = None
         node_color = {N + s: 'steelblue' for s in range(N - 1)}

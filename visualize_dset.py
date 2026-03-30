@@ -27,19 +27,17 @@ from PIL import Image
 from celeba_dataloader import CelebADataset, ATTR_NAMES
 from tsne import TSNE
 from kmeans import KMeans
+from PCA import PCA as _PCA
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 
 DATA_DIR       ="C:\\Users\\Chris\\OneDrive\\Brock\\Y3\\S2\\396\\Project\\celeba_data"
 SPLIT         = 'train'
-SAMPLE_SIZE   = 1500        # t-SNE is O(N^2) — keep ≤ 2000 for reasonable speed
+SAMPLE_SIZE   = 2000        # t-SNE is O(N^2) — keep ≤ 2000 for reasonable speed
 THUMB_SIZE    = 96          # pixel size of hover thumbnail
 THUMB_QUALITY = 65          # JPEG quality for hover images
 
-IMG_SIZE      = 64          # resolution to load images at (for transform)
-
-# Attribute used for colouring (must be one of ATTR_NAMES)
-COLOUR_ATTR   = 'Male'
+IMG_SIZE      = 72          # resolution to load images at (for transform)
 
 # t-SNE hyperparameters
 PERPLEXITY    = 30
@@ -52,7 +50,15 @@ N_CLUSTERS    = 8
 # What to colour by: 'attr' (binary attr) | 'cluster' (k-means on attrs)
 COLOUR_MODE   = 'attr'
 
-OUTPUT_HTML   = 'celeba_tsne.html'
+# PCA pre-processing before t-SNE
+# 0 → skip PCA, run t-SNE directly on the 40-dim binary attribute vectors
+# k → fit PCA(k) on pixel features, run t-SNE on those k components
+PCA_K         = 0
+PCA_CACHE_DIR = '.'         # directory to look for / write the cache file
+
+OUTPUT_HTML   = (
+    f'celeba_tsne_pca{PCA_K}.html' if PCA_K > 0 else 'celeba_tsne.html'
+)
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -115,7 +121,25 @@ def build_hover_js(filenames: list, b64_images: list, hover_attrs: list,
   ].join(';');
   document.body.appendChild(tip);
 
+  // SVG overlay for the connector line (z-index just below tooltip)
+  var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;';
+  document.body.appendChild(svg);
+
+  var connector = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  connector.setAttribute('stroke-width', '2.5');
+  connector.setAttribute('stroke-linecap', 'round');
+  connector.setAttribute('stroke-opacity', '0.75');
+  connector.style.display = 'none';
+  svg.appendChild(connector);
+
+  // fixed screen position of the hovered data point
+  var _ptX = 0, _ptY = 0, _colour = '#888';
+
   function show(event, fname, attrs, colour) {{
+    _ptX = event.clientX;
+    _ptY = event.clientY;
+    _colour = colour;
     var b64 = THUMBS[fname];
     tip.style.borderColor = colour;
     tip.innerHTML =
@@ -127,21 +151,46 @@ def build_hover_js(filenames: list, b64_images: list, hover_attrs: list,
       '<b style="font-size:12px;">' + fname + '</b><br>' +
       '<span style="color:#555;">' + attrs + '</span>';
     tip.style.display = 'block';
-    reposition(event);
+    repositionTip(event.clientX, event.clientY);
   }}
 
-  function reposition(event) {{
-    var x = event.clientX + 14;
-    var y = event.clientY + 14;
+  function repositionTip(mx, my) {{
+    var x = mx + 14;
+    var y = my + 14;
     // keep inside viewport
-    if (x + 230 > window.innerWidth)  x = event.clientX - 230;
-    if (y + 180 > window.innerHeight) y = event.clientY - 180;
+    if (x + 230 > window.innerWidth)  x = mx - 230;
+    if (y + 180 > window.innerHeight) y = my - 180;
     tip.style.left = x + 'px';
     tip.style.top  = y + 'px';
+    // update connector after layout so offsetWidth/Height are accurate
+    requestAnimationFrame(function() {{ updateConnector(x, y); }});
+  }}
+
+  function updateConnector(tx, ty) {{
+    var tw = tip.offsetWidth  || 220;
+    var th = tip.offsetHeight || 170;
+    // pick the corner of the tooltip box closest to the fixed point
+    var corners = [
+      [tx,      ty     ],
+      [tx + tw, ty     ],
+      [tx,      ty + th],
+      [tx + tw, ty + th],
+    ];
+    var best = corners[0], bestD = Infinity;
+    corners.forEach(function(c) {{
+      var d = Math.hypot(c[0] - _ptX, c[1] - _ptY);
+      if (d < bestD) {{ bestD = d; best = c; }}
+    }});
+    connector.setAttribute('x1', _ptX);
+    connector.setAttribute('y1', _ptY);
+    connector.setAttribute('x2', best[0]);
+    connector.setAttribute('y2', best[1]);
+    connector.setAttribute('stroke', _colour);
+    connector.style.display = '';
   }}
 
   document.addEventListener('mousemove', function(e) {{
-    if (tip.style.display !== 'none') reposition(e);
+    if (tip.style.display !== 'none') repositionTip(e.clientX, e.clientY);
   }});
 
   // wait for Plotly to mount the graph div
@@ -157,6 +206,7 @@ def build_hover_js(filenames: list, b64_images: list, hover_attrs: list,
 
     gd.on('plotly_unhover', function() {{
       tip.style.display = 'none';
+      connector.style.display = 'none';
     }});
   }});
 }})();
@@ -170,6 +220,34 @@ def _js_array(strings: list) -> str:
     return '[\n' + ',\n'.join(f'  "{s}"' for s in escaped) + '\n]'
 
 
+# ── PCA helper ────────────────────────────────────────────────────────────────
+
+def _pca_features(dataset, indices: list, k: int, cache_path: str = None) -> np.ndarray:
+    """
+    Return (N, k) float64 PCA features for the given dataset indices.
+
+    If cache_path exists, load directly (skips pixel loading and PCA).
+    Otherwise load pixel images via the dataset's transform, fit PCA(k),
+    and save to cache_path if one is given.
+    """
+    if cache_path and os.path.exists(cache_path):
+        print(f'  Loading cached PCA-{k} features from {cache_path}')
+        return np.load(cache_path).astype(np.float64)
+
+    print(f'  Loading {len(indices)} pixel feature vectors for PCA ...')
+    X = np.stack([dataset[i][0].numpy().reshape(-1) for i in indices]).astype(np.float32)
+
+    print(f'  Fitting PCA k={k} on {X.shape} ...')
+    pca = _PCA(k=k)
+    Z   = pca.fit_transform(X.astype(np.float64))   # (N, k)
+
+    if cache_path:
+        np.save(cache_path, Z.astype(np.float32))
+        print(f'  Cached PCA features → {cache_path}')
+
+    return Z
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def build_html(
@@ -179,6 +257,8 @@ def build_html(
     colour_labels: list = None,
     colour_map: dict = None,
     Y: np.ndarray = None,
+    pca_k: int = 0,
+    pca_cache: str = None,
     perplexity: float = 30,
     n_iter: int = 800,
     learning_rate: float = 200.0,
@@ -211,7 +291,12 @@ def build_html(
     attrs   = dataset.attrs[indices].numpy()   # (N, 40) float32 {0, 1}
 
     if Y is None:
-        print(f'Running t-SNE on {n} × {attrs.shape[1]} attribute vectors...')
+        if pca_k > 0:
+            feats = _pca_features(dataset, indices, pca_k, pca_cache)
+        else:
+            feats = attrs   # 40-dim binary attribute vectors
+        print(f'Running t-SNE on {n} × {feats.shape[1]} features'
+              f'{f" (PCA k={pca_k})" if pca_k > 0 else " (attr vectors)"}...')
         tsne = TSNE(
             n_components=2,
             perplexity=perplexity,
@@ -219,7 +304,7 @@ def build_html(
             learning_rate=learning_rate,
             verbose=100,
         )
-        Y = tsne.fit_transform(attrs)
+        Y = tsne.fit_transform(feats)
 
     # ── Thumbnails ────────────────────────────────────────────────────────────
     raw_imgs   = load_raw_pil(dataset, indices)
@@ -248,7 +333,8 @@ def build_html(
         col_idx      = ATTR_NAMES.index(colour_attr)
         colour_strs  = [colour_attr if attrs[i, col_idx] else f'Not {colour_attr}'
                         for i in range(n)]
-        colour_map   = {colour_attr: '#5b9bd5', f'Not {colour_attr}': '#f06292'}
+        if colour_map is None:
+            colour_map = {colour_attr: '#5b9bd5', f'Not {colour_attr}': '#f06292'}
         legend_title = colour_attr
 
     unique_groups = sorted(set(colour_strs))
@@ -269,10 +355,11 @@ def build_html(
             hoverinfo='none',
         ))
 
+    pca_label = f', PCA k={pca_k}' if pca_k > 0 else ''
     fig.update_layout(
         title=dict(
             text=(
-                f'CelebA t-SNE  (n={n}, perplexity={perplexity})<br>'
+                f'CelebA t-SNE  (n={n}, perplexity={perplexity}{pca_label})<br>'
                 f'<sup>coloured by: {legend_title} | hover to see face</sup>'
             ),
             x=0.5,
@@ -305,73 +392,47 @@ def run():
     print(f'  {len(dataset):,} images total — sampling {SAMPLE_SIZE}')
     rng     = np.random.default_rng(42)
     indices = rng.choice(len(dataset), size=SAMPLE_SIZE, replace=False).tolist()
-    attrs   = dataset.attrs[indices].numpy()
 
-    if COLOUR_MODE == 'attr':
+    # ── Run t-SNE once on attribute vectors ───────────────────────────────────
+    attrs = dataset.attrs[indices].numpy()
+    print(f'\nRunning t-SNE on {SAMPLE_SIZE} × {attrs.shape[1]} attribute vectors...')
+    tsne = TSNE(n_components=2, perplexity=PERPLEXITY, n_iter=N_ITER,
+                learning_rate=LEARNING_RATE, verbose=100)
+    Y = tsne.fit_transform(attrs)
+    print(f'Embedding done — shape {Y.shape}')
+
+    # ── Colour pairs for each sensitive attribute ─────────────────────────────
+    ATTR_COLOURS = {
+        'Male':       {'Male':           '#4f8fcc',   # blue
+                       'Not Male':       '#e05c8a'},  # rose
+        'Attractive': {'Attractive':     '#2e9e6b',   # emerald
+                       'Not Attractive': '#e8614a'},  # coral
+        'Young':      {'Young':          '#7b52c7',   # violet
+                       'Not Young':      '#e6a817'},  # amber
+    }
+
+    # ── Build one HTML per attribute, reusing the embedding ───────────────────
+    saved = []
+    for attr, cmap in ATTR_COLOURS.items():
+        out_path = f'celeba_bias_tsne_{attr.lower()}.html'
+        print(f'\nBuilding HTML — coloured by: {attr}')
         html = build_html(
             dataset=dataset,
             indices=indices,
-            colour_attr=COLOUR_ATTR,
-            perplexity=PERPLEXITY,
-            n_iter=N_ITER,
-            learning_rate=LEARNING_RATE,
+            colour_attr=attr,
+            colour_map=cmap,
+            Y=Y,
             thumb_size=THUMB_SIZE,
             thumb_quality=THUMB_QUALITY,
         )
-    else:
-        # ── Cluster mode ──────────────────────────────────────────────────────
-        print(f'\nRunning t-SNE on {SAMPLE_SIZE} × {attrs.shape[1]} attribute vectors...')
-        tsne = TSNE(n_components=2, perplexity=PERPLEXITY, n_iter=N_ITER,
-                    learning_rate=LEARNING_RATE, verbose=100)
-        Y = tsne.fit_transform(attrs)
-
-        print(f'\nRunning K-Means (k={N_CLUSTERS})...')
-        km             = KMeans(n_clusters=N_CLUSTERS, random_state=42)
-        cluster_labels = km.fit_predict(attrs.astype(np.float64))
-
-        raw_imgs   = load_raw_pil(dataset, indices)
-        b64_images = [pil_to_b64(img, THUMB_SIZE, THUMB_QUALITY) for img in raw_imgs]
-        filenames  = [dataset.filenames[idx] for idx in indices]
-
-        def positive_attrs_str(row):
-            return ', '.join(name for name, v in zip(ATTR_NAMES, row) if v == 1) or '—'
-
-        hover_attrs   = [positive_attrs_str(attrs[i]) for i in range(SAMPLE_SIZE)]
-        colour_strs   = [f'Cluster {c}' for c in cluster_labels]
-        legend_title  = 'K-Means Cluster'
-        unique_groups = sorted(set(colour_strs))
-
-        fig = go.Figure()
-        for group in unique_groups:
-            mask   = [i for i, c in enumerate(colour_strs) if c == group]
-            custom = [[filenames[i], hover_attrs[i], '#888'] for i in mask]
-            fig.add_trace(go.Scatter(
-                x=Y[mask, 0], y=Y[mask, 1], mode='markers', name=group,
-                marker=dict(size=5, opacity=0.75, line=dict(width=0)),
-                customdata=custom, hoverinfo='none',
-            ))
-        fig.update_layout(
-            title=dict(
-                text=(f'CelebA t-SNE — attribute space  (n={SAMPLE_SIZE}, perplexity={PERPLEXITY})<br>'
-                      f'<sup>coloured by: {legend_title} | hover to see face</sup>'),
-                x=0.5,
-            ),
-            xaxis_title='t-SNE dim 1', yaxis_title='t-SNE dim 2',
-            plot_bgcolor='white', paper_bgcolor='white', hovermode='closest',
-            legend=dict(title=legend_title),
-            xaxis=dict(showgrid=True, gridcolor='#eee', zeroline=False),
-            yaxis=dict(showgrid=True, gridcolor='#eee', zeroline=False),
-        )
-        html = fig.to_html(include_plotlyjs='cdn', full_html=True)
-        js   = build_hover_js(filenames, b64_images, hover_attrs, THUMB_SIZE)
-        html = html.replace('</body>', js + '\n</body>')
-
-    with open(OUTPUT_HTML, 'w', encoding='utf-8') as f:
-        f.write(html)
+        with open(out_path, 'w', encoding='utf-8') as f:
+            f.write(html)
+        saved.append(out_path)
+        print(f'  Saved → {out_path}')
 
     print(f'\nTotal time: {time.time() - t0:.1f}s')
-    print(f'Saved → {OUTPUT_HTML}')
-    webbrowser.open(f'file:///{os.path.abspath(OUTPUT_HTML)}')
+    for path in saved:
+        webbrowser.open(f'file:///{os.path.abspath(path)}')
 
 
 if __name__ == '__main__':

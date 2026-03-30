@@ -37,7 +37,7 @@ from Overfitting import OverfitDetector
 # ── Defaults ──────────────────────────────────────────────────────────────────
 
 DATA_DIR   = './celeba_data'
-OUT_DIR    = './outputs/mlp'
+OUT_DIR    = 'report/outputs/mlp'
 IMG_SIZE   = 32          # resize images to 32×32 before flattening
 ATTR       = 'Smiling'
 EPOCHS     = 30

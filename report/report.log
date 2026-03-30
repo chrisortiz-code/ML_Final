@@ -1,15 +1,15 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.19)  25 MAR 2026 18:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.2) (preloaded format=pdflatex 2026.3.23)  27 MAR 2026 12:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **./report.tex
 (report.tex
 LaTeX2e <2025-11-01>
-L3 programming layer <2025-12-24>
+L3 programming layer <2026-01-19>
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
 Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
-(C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
-File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+(C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo
+File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count275
 \c@section=\count276
@@ -1110,7 +1110,7 @@ Package shellesc Info: Restricted shell escape enabled on input line 77.
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
-Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
 keys.sty
@@ -1132,7 +1132,7 @@ Package pdftexcmds Info: \pdfdraftmode found.
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
-Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
@@ -1152,7 +1152,7 @@ Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 \Hy@linkcounter=\count400
 \Hy@pagecounter=\count401
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
-File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
 ) (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
@@ -1160,25 +1160,25 @@ Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count402
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
-File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 4066.
-Package hyperref Info: Hyper figures OFF on input line 4195.
-Package hyperref Info: Link nesting OFF on input line 4200.
-Package hyperref Info: Hyper index ON on input line 4203.
-Package hyperref Info: Plain pages OFF on input line 4210.
-Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Option `colorlinks' set `true' on input line 4072.
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
-Package hyperref Info: Bookmarks ON on input line 4462.
+Package hyperref Info: Bookmarks ON on input line 4468.
 \c@Hy@tempcnt=\count403
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-LaTeX Info: Redefining \url on input line 4801.
+LaTeX Info: Redefining \url on input line 4807.
 \XeTeXLinkMargin=\dimen355
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
@@ -1192,13 +1192,13 @@ Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 \Fld@menulength=\count404
 \Field@Width=\dimen356
 \Fld@charsize=\dimen357
-Package hyperref Info: Hyper figures OFF on input line 6078.
-Package hyperref Info: Link nesting OFF on input line 6083.
-Package hyperref Info: Hyper index ON on input line 6086.
-Package hyperref Info: backreferencing OFF on input line 6093.
-Package hyperref Info: Link coloring ON on input line 6096.
-Package hyperref Info: Link coloring with OCG OFF on input line 6103.
-Package hyperref Info: PDF/A mode OFF on input line 6108.
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring ON on input line 6102.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
 \Hy@abspage=\count405
 \c@Item=\count406
 \c@Hfootnote=\count407
@@ -1206,7 +1206,7 @@ Package hyperref Info: PDF/A mode OFF on input line 6108.
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
-File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
 \Fld@listcount=\count408
 \c@bookmark@seq@number=\count409
 
@@ -1273,7 +1273,7 @@ Package: parskip 2021-03-14 v2.0h non-zero parskip adjustments
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/l3keys2e\l3k
 eys2e.sty
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
-Package: expl3 2025-12-24 L3 programming layer (loader) 
+Package: expl3 2026-01-19 L3 programming layer (loader) 
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
 tex.def
@@ -1314,6 +1314,18 @@ LaTeX Font Info:    Trying to load font information for T1+lmr on input line 11
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 (report.aux)
+Runaway argument?
+{{[section][4][]4}{[1][14][]1 
+! File ended while scanning use of \@newl@bel.
+<inserted text> 
+                \par 
+l.114 \begin{document}
+                      
+I suspect you have forgotten a `}', causing me
+to read past where you wanted me to stop.
+I'll try to recover; but if the error is serious,
+you'd better type `E' or `X' now and fix your file.
+
 \openout1 = `report.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 114.
@@ -1334,7 +1346,6 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 114.
 LaTeX Font Info:    ... okay on input line 114.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 114.
 LaTeX Font Info:    ... okay on input line 114.
-
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -1354,12 +1365,12 @@ LaTeX Font Info:    ... okay on input line 114.
 * \topmargin=-37.0pt
 * \headheight=12.0pt
 * \headsep=25.0pt
-* \topskip=12.0pt
+* \topskip=11.0pt
 * \footskip=30.0pt
-* \marginparwidth=44.0pt
+* \marginparwidth=59.0pt
 * \marginparsep=10.0pt
 * \columnsep=10.0pt
-* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
 * \hoffset=0.0pt
 * \voffset=0.0pt
 * \mag=1000
@@ -1431,18 +1442,36 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 \c@lstlisting=\count428
 Package hyperref Info: Link coloring ON on input line 114.
-(report.out) (report.out)
+(report.out)
+Runaway argument?
+{sub 
+! File ended while scanning use of \@@BOOKMARK.
+<inserted text> 
+                \par 
+l.114 \begin{document}
+                      
+I suspect you have forgotten a `}', causing me
+to read past where you wanted me to stop.
+I'll try to recover; but if the error is serious,
+you'd better type `E' or `X' now and fix your file.
+
+(report.out)
+Runaway argument?
+{sub 
+! File ended while scanning use of \@@BOOKMARK.
+<inserted text> 
+                \par 
+l.114 \begin{document}
+                      
+I suspect you have forgotten a `}', causing me
+to read past where you wanted me to stop.
+I'll try to recover; but if the error is serious,
+you'd better type `E' or `X' now and fix your file.
+
 \@outlinefile=\write5
 \openout5 = `report.out'.
 
-
 Couldn't patch \deferred@thm@head!
-
-Package todonotes Warning: The length marginparwidth is less than 2cm and will 
-most likely cause issues with the appearance of inserted todonotes. The issue c
-an be solved by adding a line like \setlength {\marginparwidth }{2cm} prior to 
-loading the todonotes package. on input line 114.
-
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
 16.
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
@@ -1467,11 +1496,11 @@ LaTeX Font Info:    Trying to load font information for OMX+lmex on input line
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 116.
+(Font)              <12> on input line 116.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 116.
+(Font)              <8> on input line 116.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 116.
+(Font)              <6> on input line 116.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 116
 .
 
@@ -1490,93 +1519,234 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-(report.toc
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 3.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 3.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 3.
- [1
-
-{C:/Users/Chris/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Chri
-s/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}{C:/Users/Chris/Ap
-pData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}])
+(report.toc)
 \tf@toc=\write6
 \openout6 = `report.toc'.
 
+ [1
 
-[2] [3] [4{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-r
-m.enc}{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-maths
-y.enc}{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathe
-x.enc}]
-Overfull \hbox (5.43292pt too wide) in paragraph at lines 208--212
-\T1/lmr/m/n/12 (-20) K-Means par-ti-tions a dataset $\OT1/lmr/bx/n/12 (-20) X \
-OT1/lmr/m/n/12 (-20) = \OMS/lmsy/m/n/12 f\OT1/lmr/bx/n/12 (-20) x[]\OML/lmm/m/i
-t/12 ; [] ; \OT1/lmr/bx/n/12 (-20) x[]\OMS/lmsy/m/n/12 g ^^Z \U/msb/m/n/12 R[]$
- \T1/lmr/m/n/12 (-20) into $\OML/lmm/m/it/12 K$ \T1/lmr/m/n/12 (-20) dis-joint 
-clus-ters $\OMS/lmsy/m/n/12 C \OT1/lmr/m/n/12 (-20) = \OMS/lmsy/m/n/12 f\OML/lm
-m/m/it/12 C[]; [] ; C[]\OMS/lmsy/m/n/12 g$\T1/lmr/m/n/12 (-20) ,
- []
-
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
+{C:/Users/Chris/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/Chri
+s/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 132.
+<outputs/notebook/sample_grid.png, id=108, 963.6pt x 498.06075pt>
+File: outputs/notebook/sample_grid.png Graphic file (type png)
+<use outputs/notebook/sample_grid.png>
+Package pdftex.def Info: outputs/notebook/sample_grid.png  used on input line 1
 36.
-(C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+(pdftex.def)             Requested size: 399.29463pt x 206.37976pt.
+
+[2{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.en
+c} <./outputs/notebook/sample_grid.png>]
+<outputs/notebook/attr_prevalence.png, id=120, 1074.414pt x 279.444pt>
+File: outputs/notebook/attr_prevalence.png Graphic file (type png)
+<use outputs/notebook/attr_prevalence.png>
+Package pdftex.def Info: outputs/notebook/attr_prevalence.png  used on input li
+ne 156.
+(pdftex.def)             Requested size: 469.75502pt x 122.17543pt.
+ [3{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{
+C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc} 
+<./outputs/notebook/attr_prevalence.png>]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
+42.
+ (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+
+[4{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.en
+c}]
+<outputs/notebook/kmeans_cluster_grid_fullimg.png, id=149, 672.71326pt x 1135.2
+4126pt>
+File: outputs/notebook/kmeans_cluster_grid_fullimg.png Graphic file (type png)
+<use outputs/notebook/kmeans_cluster_grid_fullimg.png>
+Package pdftex.def Info: outputs/notebook/kmeans_cluster_grid_fullimg.png  used
+ on input line 287.
+(pdftex.def)             Requested size: 272.45877pt x 459.80484pt.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 288.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 288.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 288.
  [5]
-[6]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
-69.
+<outputs/notebook/cluster_grid.png, id=172, 682.34924pt x 1135.24126pt>
+File: outputs/notebook/cluster_grid.png Graphic file (type png)
+<use outputs/notebook/cluster_grid.png>
+Package pdftex.def Info: outputs/notebook/cluster_grid.png  used on input line 
+296.
+(pdftex.def)             Requested size: 272.45877pt x 453.29163pt.
+ [6 <./outputs/notebook/kmeans_cluster_grid_fullimg.png>]
+<outputs/notebook/dendrogram.png, id=181, 1002.144pt x 351.714pt>
+File: outputs/notebook/dendrogram.png Graphic file (type png)
+<use outputs/notebook/dendrogram.png>
+Package pdftex.def Info: outputs/notebook/dendrogram.png  used on input line 32
+5.
+(pdftex.def)             Requested size: 469.75502pt x 164.86552pt.
+ [7 <./outputs/notebook/cluster_grid.png>] [8 <./outputs/notebook/dendrogram.pn
+g>]
+<outputs/notebook/tsne.png, id=200, 967.81575pt x 852.18375pt>
+File: outputs/notebook/tsne.png Graphic file (type png)
+<use outputs/notebook/tsne.png>
+Package pdftex.def Info: outputs/notebook/tsne.png  used on input line 406.
+(pdftex.def)             Requested size: 385.20255pt x 339.17703pt.
+ [9]
+<outputs/notebook/misgender_1.png, id=209, 326.72063pt x 343.2825pt>
+File: outputs/notebook/misgender_1.png Graphic file (type png)
+<use outputs/notebook/misgender_1.png>
+Package pdftex.def Info: outputs/notebook/misgender_1.png  used on input line 4
+63.
+(pdftex.def)             Requested size: 225.4804pt x 236.90707pt.
+<outputs/notebook/misgender_2.png, id=210, 331.2375pt x 289.83281pt>
+File: outputs/notebook/misgender_2.png Graphic file (type png)
+<use outputs/notebook/misgender_2.png>
+Package pdftex.def Info: outputs/notebook/misgender_2.png  used on input line 4
+64.
+(pdftex.def)             Requested size: 225.4804pt x 197.29597pt.
+
+[10 <./outputs/notebook/tsne.png>]
+<outputs/notebook/baddie_on_bound_mislabel.png, id=218, 412.54124pt x 420.06938
+pt>
+File: outputs/notebook/baddie_on_bound_mislabel.png Graphic file (type png)
+<use outputs/notebook/baddie_on_bound_mislabel.png>
+Package pdftex.def Info: outputs/notebook/baddie_on_bound_mislabel.png  used on
+ input line 479.
+(pdftex.def)             Requested size: 225.4804pt x 229.59668pt.
+<outputs/notebook/baddie_2.png, id=219, 352.31625pt x 319.94531pt>
+File: outputs/notebook/baddie_2.png Graphic file (type png)
+<use outputs/notebook/baddie_2.png>
+Package pdftex.def Info: outputs/notebook/baddie_2.png  used on input line 480.
+
+(pdftex.def)             Requested size: 225.4804pt x 204.76428pt.
+<outputs/notebook/young_lady_far.png, id=220, 274.02374pt x 669.2503pt>
+File: outputs/notebook/young_lady_far.png Graphic file (type png)
+<use outputs/notebook/young_lady_far.png>
+Package pdftex.def Info: outputs/notebook/young_lady_far.png  used on input lin
+e 491.
+(pdftex.def)             Requested size: 211.38832pt x 516.28426pt.
+ [11 <./outputs/notebook/misgender_1.png> <./outputs/notebook/misgender_2.png> 
+<./outputs/notebook/baddie_on_bound_mislabel.png> <./outputs/notebook/baddie_2.
+png>] [12 <./outputs/notebook/young_lady_far.png>]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 5
+59.
  (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-[7] (report.bbl) [8{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvip
-s/lm/lm-ts1.enc}]
-runsystem(latexminted cleantemp  --timestamp 20260325180204 E98D2F001DA5678B394
-82EFBDF5770DC)...disabled (restricted).
+Overfull \hbox (8.67635pt too wide) in paragraph at lines 577--581
+\T1/lmr/m/n/10.95 (-20) The clas-si-fier is a fully-connected mul-ti-layer per-
+cep-tron im-ple-mented en-tirely in NumPy (\T1/lmtt/m/n/10.95 NN_Numpy.py\T1/lm
+r/m/n/10.95 (-20) ),
+ []
 
- (report.aux)
+[13{C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}
+] [14]
+
+LaTeX Warning: Reference `fig:mlp_sweep' on page 1 undefined on input line 699.
+
+
+[15]
+<outputs/notebook/sweep.png, id=253, 929.874pt x 351.714pt>
+File: outputs/notebook/sweep.png Graphic file (type png)
+<use outputs/notebook/sweep.png>
+Package pdftex.def Info: outputs/notebook/sweep.png  used on input line 709.
+(pdftex.def)             Requested size: 469.75502pt x 177.68124pt.
+
+
+LaTeX Warning: Reference `fig:mlp_loss' on page 1 undefined on input line 719.
+
+<outputs/notebook/mlp_loss.png, id=254, 999.735pt x 356.532pt>
+File: outputs/notebook/mlp_loss.png Graphic file (type png)
+<use outputs/notebook/mlp_loss.png>
+Package pdftex.def Info: outputs/notebook/mlp_loss.png  used on input line 731.
+
+(pdftex.def)             Requested size: 469.75502pt x 167.52654pt.
+[16 <./outputs/notebook/sweep.png>]
+
+LaTeX Warning: Reference `fig:efficiency_bars' on page 1 undefined on input lin
+e 743.
+
+<outputs/notebook/efficiency_bars.png, id=264, 785.334pt x 351.714pt>
+File: outputs/notebook/efficiency_bars.png Graphic file (type png)
+<use outputs/notebook/efficiency_bars.png>
+Package pdftex.def Info: outputs/notebook/efficiency_bars.png  used on input li
+ne 755.
+(pdftex.def)             Requested size: 469.75502pt x 210.38602pt.
+
+LaTeX Warning: Reference `fig:mlp_confusion' on page 1 undefined on input line 
+763.
+
+[17 <./outputs/notebook/mlp_loss.png> <./outputs/notebook/efficiency_bars.png>]
+<outputs/notebook/mlp_confusion.png, id=274, 785.334pt x 498.06075pt>
+File: outputs/notebook/mlp_confusion.png Graphic file (type png)
+<use outputs/notebook/mlp_confusion.png>
+Package pdftex.def Info: outputs/notebook/mlp_confusion.png  used on input line
+ 771.
+(pdftex.def)             Requested size: 469.75502pt x 297.92677pt.
+
+LaTeX Warning: Reference `fig:cross_analysis' on page 1 undefined on input line
+ 783.
+
+<outputs/notebook/cross_analysis_k.png, id=275, 640.794pt x 351.714pt>
+File: outputs/notebook/cross_analysis_k.png Graphic file (type png)
+<use outputs/notebook/cross_analysis_k.png>
+Package pdftex.def Info: outputs/notebook/cross_analysis_k.png  used on input l
+ine 795.
+(pdftex.def)             Requested size: 413.3867pt x 226.89941pt.
+[18 <./outputs/notebook/mlp_confusion.png>] [19 <./outputs/notebook/cross_analy
+sis_k.png>] (report.aux)
  ***********
 LaTeX2e <2025-11-01>
-L3 programming layer <2025-12-24>
+L3 programming layer <2026-01-19>
  ***********
-Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: 4F8ECDCA9FFBFE98E84F92E1BC39C262;5463.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `report.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `report.out':
+(rerunfilecheck)             Before: AC6F1E25A7C4C019626E59681A66592D;4096
+(rerunfilecheck)             After:  DBA431038B5DAF670269BED6A8FA2E24;5730.
  ) 
 Here is how much of TeX's memory you used:
- 48081 strings out of 467871
- 1103595 string characters out of 5418376
- 1841731 words of memory out of 5000000
- 75994 multiletter control sequences out of 15000+600000
- 725270 words of font info for 180 fonts, out of 8000000 for 9000
+ 48425 strings out of 467867
+ 1111257 string characters out of 5418334
+ 1842792 words of memory out of 5000000
+ 76192 multiletter control sequences out of 15000+600000
+ 742103 words of font info for 247 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  86i,16n,104p,1005b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
 b><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
 b><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx8.pfb
 ><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb
-><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb
+><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb
 ><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb>
 <C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><
 C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmib10.pfb>
-<C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><
-C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:
-/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/U
-sers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/U
-sers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/U
-sers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Us
-ers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Use
-rs/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt12.pfb><C:/Use
-rs/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm
-10.pfb>
-Output written on report.pdf (8 pages, 297000 bytes).
+<C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><
+C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C
+:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/
+Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Us
+ers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Us
+ers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Us
+ers/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Use
+rs/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/User
+s/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/User
+s/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm1
+0.pfb>
+Output written on report.pdf (19 pages, 2927848 bytes).
 PDF statistics:
- 340 PDF objects out of 1000 (max. 8388607)
- 58 named destinations out of 1000 (max. 500000)
- 56077 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 403 PDF objects out of 1000 (max. 8388607)
+ 89 named destinations out of 1000 (max. 500000)
+ 62229 words of extra memory for PDF output out of 74296 (max. 10000000)
 
