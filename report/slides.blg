@@ -1,48 +1,5 @@
-This is BibTeX, Version 0.99e
-Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
-The top-level auxiliary file: slides.aux
-Reallocating 'name_of_file' (item size: 1) to 9 items.
-The style file: plainnat.bst
-Reallocating 'name_of_file' (item size: 1) to 11 items.
-Database file #1: references.bib
-You've used 5 entries,
-            2773 wiz_defined-function locations,
-            623 strings with 5680 characters,
-and the built_in function-call counts, 2357 in all, are:
-= -- 220
-> -- 101
-< -- 5
-+ -- 35
-- -- 30
-* -- 170
-:= -- 351
-add.period$ -- 15
-call.type$ -- 5
-change.case$ -- 25
-chr.to.int$ -- 5
-cite$ -- 10
-duplicate$ -- 115
-empty$ -- 210
-format.name$ -- 39
-if$ -- 501
-int.to.chr$ -- 1
-int.to.str$ -- 1
-missing$ -- 5
-newline$ -- 33
-num.names$ -- 20
-pop$ -- 50
-preamble$ -- 1
-purify$ -- 20
-quote$ -- 0
-skip$ -- 90
-stack$ -- 0
-substring$ -- 131
-swap$ -- 17
-text.length$ -- 1
-text.prefix$ -- 0
-top$ -- 0
-type$ -- 55
-warning$ -- 0
-while$ -- 24
-width$ -- 0
-write$ -- 71
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'slides.blg'
+[72] biber-MSWIN64:342> INFO - === 
+[308] Utils.pm:479> ERROR - Cannot find 'slides.bcf'!
+[308] Biber.pm:137> INFO - ERRORS: 1

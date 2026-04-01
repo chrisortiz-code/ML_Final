@@ -709,12 +709,8 @@
       \bottomrule
     \end{tabular}
   \end{table}
-\end{frame}
-
-\begin{frame}{MLP — Accuracy–Compression: Sweep \& Efficiency}
-  \begin{center}
-    \includegraphics[width=\linewidth]{sweep.png}
-  \end{center}
+  \centering
+  \small{Efficiency Score = Speedup $\times$ Accuracy Retained}
 \end{frame}
 
 \begin{frame}{MLP — Convergence Curves}
@@ -722,30 +718,22 @@
     \includegraphics[width=\linewidth]{mlp_loss.png}
   \end{center}
   \begin{block}{Observation}
-    Some $k$ values achieve highest accuracy and lowest validation loss compared to higher ones.
+    Higher compression (lower $k$ values) achieve better performance compared to less compression.
   \end{block}
 \end{frame}
 
 \begin{frame}{Accuracy–Efficiency Trade-off}
-  \begin{columns}[T]
-    \column{0.52\textwidth}
-    \begin{itemize}
-      \item Training time $\propto$ input dimension $k$
-      \item Raw pixels ($k=0$, dim $= 3{,}072$) are the most expensive baseline
-      \item \textbf{Speedup factor:} $t(k{=}0)\,/\,t(k)$
-      \item \textbf{Accuracy retained:} $\mathrm{Acc}(k)\,/\,\mathrm{Acc}(k{=}0)$
-      \item \textbf{Efficiency score:} accuracy retained $\div$ relative cost
-      \item Pareto-optimal $k$ maximises accuracy \emph{and} minimises time
-    \end{itemize}
-    \begin{alertblock}{Key question}
-      Which $k$ gives the best accuracy \emph{per unit of training cost}?
-    \end{alertblock}
-
-    \column{0.45\textwidth}
-    \includegraphics[width=\textwidth]{efficiency_bars.png}
-  \end{columns}
+	\begin{itemize}
+		\item Training time $\propto$ input dimension $k$
+		\item Raw pixels ($k=0$, dim $= 3{,}072$) are the most expensive baseline
+		\item \textbf{Speedup factor:} $t(k{=}0)\,/\,t(k)$
+		\item \textbf{Accuracy retained:} $\mathrm{Acc}(k)\,/\,\mathrm{Acc}(k{=}0)$
+		\item Pareto-optimal $k$ maximises accuracy \emph{and} minimises time
+	\end{itemize}
+	\vfill
+	\centering
+	\includegraphics[width=0.75\textwidth]{efficiency_bars.png}
 \end{frame}
-
 \begin{frame}{Inference — Smile Prediction on Unseen Image}
   \begin{columns}[c]
     \column{0.52\textwidth}
