@@ -5,13 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0971315d-052a-4e51-a0d5-f04b49341e45" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.claude/settings.local.json" beforeDir="false" afterPath="$PROJECT_DIR$/.claude/settings.local.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/analysis.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/label_clustering.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/label_clustering.ipynb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/report/slides.aux" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.aux" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.bbl" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.bbl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/slides.blg" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.blg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/report/slides.log" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.log" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/report/slides.nav" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.nav" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/report/slides.out" beforeDir="false" afterPath="$PROJECT_DIR$/report/slides.out" afterDir="false" />
@@ -40,6 +36,18 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="RESET_MODE" value="MIXED" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "chrisortiz-code"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/chrisortiz-code/ML_Final.git",
+    "accountId": "5d11a801-0c19-4c6a-83a2-4061ae7f3cf6"
+  }
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6
 }</component>
@@ -48,20 +56,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master",
-    "last_opened_file_path": "C:/Users/Chris/Proj396/report/outputs",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.lookFeel",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Chris/Proj396/report/outputs&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Chris\Proj396\report\outputs" />
@@ -86,6 +94,7 @@
       <workItem from="1774879470644" duration="637000" />
       <workItem from="1774880121063" duration="5363000" />
       <workItem from="1774894169403" duration="5359000" />
+      <workItem from="1775068026841" duration="725000" />
     </task>
     <servers />
   </component>
