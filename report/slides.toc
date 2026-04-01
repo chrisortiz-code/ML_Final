@@ -3,4 +3,4 @@
 \beamer@sectionintoc {3}{Methodology}{8}{0}{3}
 \beamer@sectionintoc {4}{Principal Component Analysis}{10}{0}{4}
 \beamer@sectionintoc {5}{Clustering}{13}{0}{5}
-\beamer@sectionintoc {6}{Results — Supervised MLP}{27}{0}{6}
+\beamer@sectionintoc {6}{Supervised Learning}{27}{0}{6}

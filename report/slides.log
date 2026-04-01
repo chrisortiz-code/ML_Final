@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.19)  30 MAR 2026 12:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.3.19)  30 MAR 2026 16:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1525,32 +1525,26 @@ Overfull \vbox (34.1807pt too high) detected at line 207
 
 ]
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <12> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 284.
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 286.
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <8> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 284.
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 286.
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <6> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 284.
-<outputs/notebook/pca_scree.png, id=261, 857.604pt x 279.444pt>
-File: outputs/notebook/pca_scree.png Graphic file (type png)
-<use outputs/notebook/pca_scree.png>
-Package pdftex.def Info: outputs/notebook/pca_scree.png  used on input line 284
-.
-(pdftex.def)             Requested size: 213.39568pt x 69.5325pt.
-<outputs/notebook/compression_ratio.png, id=262, 259.7203pt x 117.43875pt>
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 286.
+<outputs/notebook/compression_ratio.png, id=263, 259.7203pt x 117.43875pt>
 File: outputs/notebook/compression_ratio.png Graphic file (type png)
 <use outputs/notebook/compression_ratio.png>
 Package pdftex.def Info: outputs/notebook/compression_ratio.png  used on input 
-line 284.
+line 286.
 (pdftex.def)             Requested size: 200.59245pt x 90.70227pt.
  [11
 
- <./outputs/notebook/pca_scree.png> <./outputs/notebook/compression_ratio.png>]
+ <./outputs/notebook/compression_ratio.png>]
 <outputs/notebook/pca_reconstructions_trimmed.png, id=276, 1233.60875pt x 705.6
 3625pt>
 File: outputs/notebook/pca_reconstructions_trimmed.png Graphic file (type png)
 <use outputs/notebook/pca_reconstructions_trimmed.png>
 Package pdftex.def Info: outputs/notebook/pca_reconstructions_trimmed.png  used
- on input line 290.
+ on input line 292.
 (pdftex.def)             Requested size: 320.0935pt x 183.09502pt.
  [12
 
@@ -1558,45 +1552,45 @@ Package pdftex.def Info: outputs/notebook/pca_reconstructions_trimmed.png  used
 
 ]
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <10.95> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 323.
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 325.
  [14
 
 {C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}
 ]
-<outputs/notebook/cluster_grid_fullimg_row_2.png, id=353, 1121.18875pt x 212.79
+<outputs/notebook/cluster_grid_fullimg_row_2.png, id=351, 1121.18875pt x 212.79
 5pt>
 File: outputs/notebook/cluster_grid_fullimg_row_2.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_2.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_2.png  used 
-on input line 351.
+on input line 353.
 (pdftex.def)             Requested size: 187.78923pt x 35.63892pt.
-<outputs/notebook/cluster_grid_fullimg_row_3.png, id=354, 1121.18875pt x 213.79
+<outputs/notebook/cluster_grid_fullimg_row_3.png, id=352, 1121.18875pt x 213.79
 875pt>
 File: outputs/notebook/cluster_grid_fullimg_row_3.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_3.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_3.png  used 
-on input line 351.
+on input line 353.
 (pdftex.def)             Requested size: 187.78923pt x 35.80702pt.
-<outputs/notebook/cluster_grid_fullimg_row_6.png, id=355, 1121.18875pt x 212.79
+<outputs/notebook/cluster_grid_fullimg_row_6.png, id=353, 1121.18875pt x 212.79
 5pt>
 File: outputs/notebook/cluster_grid_fullimg_row_6.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_6.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_6.png  used 
-on input line 351.
+on input line 353.
 (pdftex.def)             Requested size: 187.78923pt x 35.63892pt.
-<outputs/notebook/cluster_grid_fullimg_row_5.png, id=356, 1121.18875pt x 213.79
+<outputs/notebook/cluster_grid_fullimg_row_5.png, id=354, 1121.18875pt x 213.79
 875pt>
 File: outputs/notebook/cluster_grid_fullimg_row_5.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_5.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_5.png  used 
-on input line 351.
+on input line 353.
 (pdftex.def)             Requested size: 176.52232pt x 33.66043pt.
-<outputs/notebook/cluster_grid_fullimg_row_7.png, id=357, 1121.18875pt x 213.79
+<outputs/notebook/cluster_grid_fullimg_row_7.png, id=355, 1121.18875pt x 213.79
 875pt>
 File: outputs/notebook/cluster_grid_fullimg_row_7.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_fullimg_row_7.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_fullimg_row_7.png  used 
-on input line 351.
+on input line 353.
 (pdftex.def)             Requested size: 176.52232pt x 33.66043pt.
  [15
 
@@ -1604,51 +1598,47 @@ on input line 351.
 book/cluster_grid_fullimg_row_3.png (PNG copy)> <./outputs/notebook/cluster_gri
 d_fullimg_row_6.png (PNG copy)> <./outputs/notebook/cluster_grid_fullimg_row_5.
 png (PNG copy)> <./outputs/notebook/cluster_grid_fullimg_row_7.png (PNG copy)>]
-<outputs/notebook/center_crop_highlight.png, id=401, 642.4pt x 562.1pt>
+<outputs/notebook/center_crop_highlight.png, id=399, 642.4pt x 562.1pt>
 File: outputs/notebook/center_crop_highlight.png Graphic file (type png)
 <use outputs/notebook/center_crop_highlight.png>
 Package pdftex.def Info: outputs/notebook/center_crop_highlight.png  used on in
-put line 377.
+put line 378.
 (pdftex.def)             Requested size: 196.32687pt x 171.78761pt.
-
-Overfull \vbox (16.53441pt too high) detected at line 377
- []
-
-[16
+ [16
 
  <./outputs/notebook/center_crop_highlight.png (PNG copy)>]
-<outputs/notebook/cluster_grid_row_0.png, id=418, 1137.24875pt x 233.87375pt>
+<outputs/notebook/cluster_grid_row_0.png, id=416, 1137.24875pt x 233.87375pt>
 File: outputs/notebook/cluster_grid_row_0.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_0.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_0.png  used on input
- line 402.
+ line 403.
 (pdftex.def)             Requested size: 187.78923pt x 38.61604pt.
-<outputs/notebook/cluster_grid_row_2.png, id=419, 1137.24875pt x 212.795pt>
+<outputs/notebook/cluster_grid_row_2.png, id=417, 1137.24875pt x 212.795pt>
 File: outputs/notebook/cluster_grid_row_2.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_2.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_2.png  used on input
- line 402.
+ line 403.
 (pdftex.def)             Requested size: 187.78923pt x 35.13562pt.
-<outputs/notebook/cluster_grid_row_3.png, id=420, 1137.24875pt x 213.79875pt>
+<outputs/notebook/cluster_grid_row_3.png, id=418, 1137.24875pt x 213.79875pt>
 File: outputs/notebook/cluster_grid_row_3.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_3.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_3.png  used on input
- line 402.
+ line 403.
 (pdftex.def)             Requested size: 187.78923pt x 35.30136pt.
-<outputs/notebook/cluster_grid_row_5.png, id=421, 1137.24875pt x 213.79875pt>
+<outputs/notebook/cluster_grid_row_5.png, id=419, 1137.24875pt x 213.79875pt>
 File: outputs/notebook/cluster_grid_row_5.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_5.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_5.png  used on input
- line 402.
+ line 403.
 (pdftex.def)             Requested size: 176.52232pt x 33.18413pt.
-<outputs/notebook/cluster_grid_row_7.png, id=422, 1137.24875pt x 213.79875pt>
+<outputs/notebook/cluster_grid_row_7.png, id=420, 1137.24875pt x 213.79875pt>
 File: outputs/notebook/cluster_grid_row_7.png Graphic file (type png)
 <use outputs/notebook/cluster_grid_row_7.png>
 Package pdftex.def Info: outputs/notebook/cluster_grid_row_7.png  used on input
- line 402.
+ line 403.
 (pdftex.def)             Requested size: 176.52232pt x 33.18413pt.
 
-Overfull \vbox (10.74599pt too high) detected at line 402
+Overfull \vbox (10.74599pt too high) detected at line 403
  []
 
 [17
@@ -1659,121 +1649,117 @@ ster_grid_row_2.png (PNG copy)> <./outputs/notebook/cluster_grid_row_3.png (PNG
 ook/cluster_grid_row_7.png (PNG copy)>] [18
 
 ]
-<outputs/notebook/label_cluster_grid_row_0.png, id=485, 321.2pt x 56.21pt>
+<outputs/notebook/label_cluster_grid_row_0.png, id=483, 321.2pt x 56.21pt>
 File: outputs/notebook/label_cluster_grid_row_0.png Graphic file (type png)
 <use outputs/notebook/label_cluster_grid_row_0.png>
 Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_0.png  used on
- input line 483.
+ input line 484.
 (pdftex.def)             Requested size: 187.78923pt x 32.86426pt.
-<outputs/notebook/label_cluster_grid_row_1.png, id=486, 321.2pt x 56.21pt>
+<outputs/notebook/label_cluster_grid_row_1.png, id=484, 321.2pt x 56.21pt>
 File: outputs/notebook/label_cluster_grid_row_1.png Graphic file (type png)
 <use outputs/notebook/label_cluster_grid_row_1.png>
 Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_1.png  used on
- input line 483.
+ input line 484.
 (pdftex.def)             Requested size: 187.78923pt x 32.86426pt.
-<outputs/notebook/label_cluster_grid_row_5.png, id=487, 321.2pt x 56.21pt>
+<outputs/notebook/label_cluster_grid_row_5.png, id=485, 321.2pt x 56.21pt>
 File: outputs/notebook/label_cluster_grid_row_5.png Graphic file (type png)
 <use outputs/notebook/label_cluster_grid_row_5.png>
 Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_5.png  used on
- input line 483.
+ input line 484.
 (pdftex.def)             Requested size: 187.78923pt x 32.86426pt.
-<outputs/notebook/label_cluster_grid_row_7.png, id=488, 321.2pt x 56.21pt>
-File: outputs/notebook/label_cluster_grid_row_7.png Graphic file (type png)
-<use outputs/notebook/label_cluster_grid_row_7.png>
-Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_7.png  used on
- input line 483.
+<outputs/notebook/label_cluster_grid_row_3.png, id=486, 321.2pt x 56.21pt>
+File: outputs/notebook/label_cluster_grid_row_3.png Graphic file (type png)
+<use outputs/notebook/label_cluster_grid_row_3.png>
+Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_3.png  used on
+ input line 484.
 (pdftex.def)             Requested size: 176.52232pt x 30.89243pt.
-<outputs/notebook/label_cluster_grid_row_2.png, id=489, 321.2pt x 56.21pt>
+<outputs/notebook/label_cluster_grid_row_2.png, id=487, 321.2pt x 56.21pt>
 File: outputs/notebook/label_cluster_grid_row_2.png Graphic file (type png)
 <use outputs/notebook/label_cluster_grid_row_2.png>
 Package pdftex.def Info: outputs/notebook/label_cluster_grid_row_2.png  used on
- input line 483.
+ input line 484.
 (pdftex.def)             Requested size: 176.52232pt x 30.89243pt.
  [19
 
  <./outputs/notebook/label_cluster_grid_row_0.png (PNG copy)> <./outputs/notebo
 ok/label_cluster_grid_row_1.png (PNG copy)> <./outputs/notebook/label_cluster_g
-rid_row_5.png (PNG copy)> <./outputs/notebook/label_cluster_grid_row_7.png (PNG
+rid_row_5.png (PNG copy)> <./outputs/notebook/label_cluster_grid_row_3.png (PNG
  copy)> <./outputs/notebook/label_cluster_grid_row_2.png (PNG copy)>]
 LaTeX Font Info:    Trying to load font information for T1+lmr on input line 50
-8.
+9.
 
 (C:\Users\Chris\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<outputs/notebook/label_tsne_clusters.png, id=508, 570.933pt x 425.4294pt>
+<outputs/notebook/label_tsne_clusters.png, id=506, 570.933pt x 425.4294pt>
 File: outputs/notebook/label_tsne_clusters.png Graphic file (type png)
 <use outputs/notebook/label_tsne_clusters.png>
 Package pdftex.def Info: outputs/notebook/label_tsne_clusters.png  used on inpu
-t line 508.
+t line 509.
 (pdftex.def)             Requested size: 200.59245pt x 149.46727pt.
 
-Overfull \vbox (5.45065pt too high) detected at line 508
+Overfull \vbox (5.45065pt too high) detected at line 509
  []
 
 [20
 
  <./outputs/notebook/label_tsne_clusters.png>]
-<outputs/notebook/label_tsne_sensitive.png, id=520, 1076.823pt x 357.4956pt>
+<outputs/notebook/label_tsne_sensitive.png, id=518, 1076.823pt x 357.4956pt>
 File: outputs/notebook/label_tsne_sensitive.png Graphic file (type png)
 <use outputs/notebook/label_tsne_sensitive.png>
 Package pdftex.def Info: outputs/notebook/label_tsne_sensitive.png  used on inp
-ut line 527.
+ut line 528.
 (pdftex.def)             Requested size: 221.93332pt x 73.67982pt.
  [21
 
  <./outputs/notebook/label_tsne_sensitive.png>] [22
 
 ]
-<outputs/notebook/misgender_1.png, id=592, 326.72063pt x 343.2825pt>
+<outputs/notebook/misgender_1.png, id=590, 326.72063pt x 343.2825pt>
 File: outputs/notebook/misgender_1.png Graphic file (type png)
 <use outputs/notebook/misgender_1.png>
 Package pdftex.def Info: outputs/notebook/misgender_1.png  used on input line 5
-78.
+79.
 (pdftex.def)             Requested size: 92.27386pt x 96.95128pt.
-<outputs/notebook/misgender_2.png, id=593, 331.2375pt x 289.83281pt>
+<outputs/notebook/misgender_2.png, id=591, 331.2375pt x 289.83281pt>
 File: outputs/notebook/misgender_2.png Graphic file (type png)
 <use outputs/notebook/misgender_2.png>
 Package pdftex.def Info: outputs/notebook/misgender_2.png  used on input line 5
-78.
+79.
 (pdftex.def)             Requested size: 92.27386pt x 80.73691pt.
  [23
 
  <./outputs/notebook/misgender_1.png> <./outputs/notebook/misgender_2.png>]
-<outputs/notebook/baddie_on_bound_mislabel.png, id=615, 412.54124pt x 420.06938
+<outputs/notebook/baddie_on_bound_mislabel.png, id=613, 412.54124pt x 420.06938
 pt>
 File: outputs/notebook/baddie_on_bound_mislabel.png Graphic file (type png)
 <use outputs/notebook/baddie_on_bound_mislabel.png>
 Package pdftex.def Info: outputs/notebook/baddie_on_bound_mislabel.png  used on
- input line 601.
+ input line 602.
 (pdftex.def)             Requested size: 90.13802pt x 91.78098pt.
-<outputs/notebook/baddie_2.png, id=616, 352.31625pt x 319.94531pt>
+<outputs/notebook/baddie_2.png, id=614, 352.31625pt x 319.94531pt>
 File: outputs/notebook/baddie_2.png Graphic file (type png)
 <use outputs/notebook/baddie_2.png>
-Package pdftex.def Info: outputs/notebook/baddie_2.png  used on input line 601.
+Package pdftex.def Info: outputs/notebook/baddie_2.png  used on input line 602.
 
 (pdftex.def)             Requested size: 90.13802pt x 81.85591pt.
  [24
 
  <./outputs/notebook/baddie_on_bound_mislabel.png> <./outputs/notebook/baddie_2
 .png>]
-<outputs/notebook/young_lady_far.png, id=638, 274.02374pt x 296.60812pt>
+<outputs/notebook/young_lady_far.png, id=624, 274.02374pt x 296.60812pt>
 File: outputs/notebook/young_lady_far.png Graphic file (type png)
 <use outputs/notebook/young_lady_far.png>
 Package pdftex.def Info: outputs/notebook/young_lady_far.png  used on input lin
-e 628.
+e 624.
 (pdftex.def)             Requested size: 90.13802pt x 97.5687pt.
-<outputs/notebook/youngbull.png, id=639, 274.77657pt x 269.50688pt>
+<outputs/notebook/youngbull.png, id=625, 274.77657pt x 269.50688pt>
 File: outputs/notebook/youngbull.png Graphic file (type png)
 <use outputs/notebook/youngbull.png>
-Package pdftex.def Info: outputs/notebook/youngbull.png  used on input line 628
+Package pdftex.def Info: outputs/notebook/youngbull.png  used on input line 624
 .
 (pdftex.def)             Requested size: 90.13802pt x 88.40704pt.
-
-Overfull \vbox (0.2141pt too high) detected at line 628
- []
-
-[25
+ [25
 
  <./outputs/notebook/young_lady_far.png> <./outputs/notebook/youngbull.png>] [2
 6
@@ -1782,56 +1768,75 @@ Overfull \vbox (0.2141pt too high) detected at line 628
 
 ]
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 696.
+(Font)              <5> on input line 692.
 LaTeX Font Info:    Font shape `T1/lmss/m/it' in size <5> not available
-(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 696.
+(Font)              Font shape `T1/lmss/m/sl' tried instead on input line 692.
 LaTeX Font Info:    Font shape `T1/lmss/bx/it' in size <5> not available
-(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 696.
+(Font)              Font shape `T1/lmss/bx/sl' tried instead on input line 692.
 
 LaTeX Font Info:    Font shape `T1/lmss/b/n' in size <5> not available
-(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 696.
+(Font)              Font shape `T1/lmss/bx/n' tried instead on input line 692.
  [28
 
 ] [29
 
 ]
-<outputs/notebook/sweep.png, id=746, 929.874pt x 351.714pt>
+<outputs/notebook/sweep.png, id=732, 929.874pt x 351.714pt>
 File: outputs/notebook/sweep.png Graphic file (type png)
 <use outputs/notebook/sweep.png>
-Package pdftex.def Info: outputs/notebook/sweep.png  used on input line 722.
+Package pdftex.def Info: outputs/notebook/sweep.png  used on input line 718.
 (pdftex.def)             Requested size: 426.79135pt x 161.43083pt.
  [30
 
  <./outputs/notebook/sweep.png>]
-<outputs/notebook/mlp_loss.png, id=755, 999.735pt x 356.532pt>
+<outputs/notebook/mlp_loss.png, id=741, 999.735pt x 356.532pt>
 File: outputs/notebook/mlp_loss.png Graphic file (type png)
 <use outputs/notebook/mlp_loss.png>
-Package pdftex.def Info: outputs/notebook/mlp_loss.png  used on input line 732.
+Package pdftex.def Info: outputs/notebook/mlp_loss.png  used on input line 727.
 
 (pdftex.def)             Requested size: 426.79135pt x 152.20683pt.
 
-Overfull \vbox (3.95871pt too high) detected at line 732
+Overfull \vbox (0.2917pt too high) detected at line 727
  []
 
 [31
 
  <./outputs/notebook/mlp_loss.png>]
-<outputs/notebook/efficiency_bars.png, id=789, 785.334pt x 351.714pt>
+<outputs/notebook/efficiency_bars.png, id=775, 785.334pt x 351.714pt>
 File: outputs/notebook/efficiency_bars.png Graphic file (type png)
 <use outputs/notebook/efficiency_bars.png>
 Package pdftex.def Info: outputs/notebook/efficiency_bars.png  used on input li
-ne 752.
+ne 747.
 (pdftex.def)             Requested size: 192.0548pt x 86.01236pt.
  [32
 
- <./outputs/notebook/efficiency_bars.png>] [33
+ <./outputs/notebook/efficiency_bars.png>]
+<outputs/notebook/me.jpg, id=796, 311.1625pt x 371.3875pt>
+File: outputs/notebook/me.jpg Graphic file (type jpg)
+<use outputs/notebook/me.jpg>
+Package pdftex.def Info: outputs/notebook/me.jpg  used on input line 770.
+(pdftex.def)             Requested size: 115.23404pt x 137.53589pt.
+<outputs/notebook/me_smiling_sweep.png, id=797, 641.7576pt x 277.9986pt>
+File: outputs/notebook/me_smiling_sweep.png Graphic file (type png)
+<use outputs/notebook/me_smiling_sweep.png>
+Package pdftex.def Info: outputs/notebook/me_smiling_sweep.png  used on input l
+ine 770.
+(pdftex.def)             Requested size: 192.0548pt x 83.19237pt.
+
+Overfull \vbox (11.84592pt too high) detected at line 770
+ []
+
+[33
+
+ <./outputs/notebook/me.jpg> <./outputs/notebook/me_smiling_sweep.png>]
+[34
 
 ] (slides.bbl
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `\translate ' on input line 1.
 
-) [34
+) [35
 
 ]
 \tf@nav=\write6
@@ -1849,13 +1854,13 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
 Package rerunfilecheck Info: File `slides.out' has not changed.
-(rerunfilecheck)             Checksum: 17A8DD148E146B299C106F31ECD518E3;819.
+(rerunfilecheck)             Checksum: B659F78014D757624127E816E437370C;785.
  ) 
 Here is how much of TeX's memory you used:
- 34526 strings out of 467871
- 685142 string characters out of 5418376
+ 34543 strings out of 467871
+ 685628 string characters out of 5418376
  1254617 words of memory out of 5000000
- 62452 multiletter control sequences out of 15000+600000
+ 62467 multiletter control sequences out of 15000+600000
  758782 words of font info for 212 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,15n,123p,1005b,1063s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1875,9 +1880,9 @@ pfb><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsso12
 .pfb><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.
 pfb><C:/Users/Chris/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/s
 ymbols/msbm10.pfb>
-Output written on slides.pdf (34 pages, 3737061 bytes).
+Output written on slides.pdf (35 pages, 3763623 bytes).
 PDF statistics:
- 904 PDF objects out of 1000 (max. 8388607)
- 81 named destinations out of 1000 (max. 500000)
- 81451 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 912 PDF objects out of 1000 (max. 8388607)
+ 83 named destinations out of 1000 (max. 500000)
+ 81456 words of extra memory for PDF output out of 89155 (max. 10000000)
 

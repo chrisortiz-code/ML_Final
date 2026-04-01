@@ -239,8 +239,7 @@
       \begin{itemize}
         \item $K{=}8$ chosen to capture semantic face types
               (blonde, bearded, bald, \ldots)
-        \item PCA $k$ swept $\in \{10, 25, 50, 100\}$ to study
-              compression vs.\ cluster quality
+ 		\item Explored different preprocessing techniques to enhance cluster quality
         \item \textbf{t-SNE} (PCA-100) for 2-D visualisation
               and bias auditing
 
@@ -265,17 +264,20 @@
 \section{Principal Component Analysis}
 % ─────────────────────────────────────────────────────────────
 
-\begin{frame}{PCA — Compression Sweep}
-  PCA finds an orthonormal basis maximising explained variance \cite{pearson1901pca}:
-  \[
-    \X \approx \X_k = \mathbf{U}_k \mathbf{U}_k^\top \X,
-    \qquad \mathbf{U}_k \in \R^{d \times k}
-  \]
+\begin{frame}{PCA — Algorithm \& Compression Sweep}
   \begin{columns}[T]
     \column{0.50\textwidth}
-    \begin{center}
-      \includegraphics[width=\linewidth]{pca_scree.png}
-    \end{center}
+    \textbf{Steps} \cite{pearson1901pca}:
+    \begin{enumerate}
+      \item \textbf{Centre:} $\tilde{\X} = \X - \bar{\mathbf{x}}$
+      \item \textbf{Covariance:} $\mathbf{C^*} = \tfrac{1}{n-1}\tilde{\X}^\top\tilde{\X}$
+      \item \textbf{Eigendecompose:} $\mathbf{C^*} = \mathbf{C}\,\mathbf{\Lambda}\,\mathbf{C}^\top$,\\
+            sort columns of $\mathbf{C}$ by $\lambda_1 \geq \lambda_2 \geq \cdots$
+      \item \textbf{Truncate:} keep first $k$ columns $\to \mathbf{C}_k \in \R^{d\times k}$
+      \item \textbf{Project:} $\mathbf{Z} = \tilde{\X}\,\mathbf{C}_k$
+      \item \textbf{Reconstruct:} $\hat{\X} = \mathbf{Z}\,\mathbf{C}_k^\top + \bar{\mathbf{x}}$
+    \end{enumerate}
+
     \column{0.47\textwidth}
     \begin{center}
       \includegraphics[width=\linewidth]{compression_ratio.png}
@@ -371,8 +373,7 @@
 		\column{0.46\textwidth}
 		\begin{center}
 			\includegraphics[width=\textwidth]{center_crop_highlight.png}\\[4pt]
-			{\small Yellow region = $30{\times}30$ crop used for clustering}
-		\end{center}
+\end{center}
 	\end{columns}
 \end{frame}
 \begin{frame}{K-Means on Face Crop — Semantic Groupings Emerge}
@@ -470,8 +471,8 @@
       {\tiny C5 — short hair / bald males}
 
     \column{0.47\textwidth}
-      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_7.png}\\[-1pt]
-      {\tiny C7 — glamorous women, heavy makeup}\\[2pt]
+      \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_3.png}\\[-1pt]
+      {\tiny C3 — glamorous women, heavy makeup}\\[2pt]
       \includegraphics[width=0.88\linewidth]{label_cluster_grid_row_2.png}\\[-1pt]
       {\tiny C2 — older males}\\[4pt]
       \begin{block}{}
@@ -495,8 +496,8 @@
             points from being crushed into the centre
       \item Optimises the layout by minimising $\mathrm{KL}(P \| Q)$ \cite{maaten2008tsne}:
             the mismatch between the two neighbourhood distributions
-      \item Applied to PCA-100 features;
-            perplexity $= 30$, $N = 1{,}000$ images
+      \item Applied to Compressed features;
+            perplexity $= 30$, N = $10k$ images
     \end{itemize}
 
     \column{0.47\textwidth}
@@ -608,14 +609,9 @@
       \item Left: visually young, placed deep in the \textit{Young} cluster,
             yet labelled \textit{Not Young}
       \item Right: visually older, yet labelled \textit{Young}
-      \item Both sit \emph{far} from the class boundary — clear annotation errors
-    \end{itemize}
+      \item Both sit \emph{well within} the other cluster
+          \end{itemize}
     \bigskip
-    \begin{alertblock}{Takeaway}
-      Mislabelling is not random noise — it is systematic.
-      Annotators appear to rely on visual cues that do not reliably
-      reflect the intended attribute.
-    \end{alertblock}
 
     \column{0.44\textwidth}
     \begin{minipage}[c][0.72\textheight][c]{\linewidth}
@@ -656,7 +652,7 @@
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────
-\section{Results — Supervised MLP}
+\section{Supervised Learning}
 % ─────────────────────────────────────────────────────────────
 
 \begin{frame}{MLP — Architecture}
@@ -726,8 +722,7 @@
     \includegraphics[width=\linewidth]{mlp_loss.png}
   \end{center}
   \begin{block}{Observation}
-    Does lower $k$ converge faster (fewer epochs to plateau)?
-    Does the raw-pixel baseline ($k=0$) overfit more than compressed conditions?
+    Some $k$ values achieve highest accuracy and lowest validation loss compared to higher ones.
   \end{block}
 \end{frame}
 
@@ -751,23 +746,7 @@
   \end{columns}
 \end{frame}
 
-
-% ─────────────────────────────────────────────────────────────
-\section{Live Testing}
-% ─────────────────────────────────────────────────────────────
-
-\begin{frame}{Testing — Cluster Assignment}
-  \begin{block}{Input: single unseen face image processed through the full pipeline}
-  \end{block}
-  \vspace{4pt}
-  \begin{center}
-    \includegraphics[width=0.92\linewidth]{me_cluster.png}
-  \end{center}
-  \vspace{2pt}
-  {\small Left: input image \quad Remaining: 5 nearest neighbours inside the assigned cluster}
-\end{frame}
-
-\begin{frame}{Testing — Smile Prediction Across Models}
+\begin{frame}{Inference — Smile Prediction on Unseen Image}
   \begin{columns}[c]
     \column{0.52\textwidth}
     \begin{itemize}
@@ -783,17 +762,17 @@
     \end{alertblock}
 
     \column{0.45\textwidth}
-    \includegraphics[width=\textwidth]{me_smiling.png}
+    \centering
+    \includegraphics[width=0.6\textwidth]{me.jpg}\\[4pt]
+                                                  
+    \includegraphics[width=\textwidth]{me_smiling_sweep.png}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Future Directions}
-  \begin{itemize}
-    \item Replace linear PCA with a variational autoencoder (nonlinear manifold)
-    \item Use convolutions to detect facial subsection
-    \item Multi-attribute prediction beyond \textit{Smiling}
-    \item Use bias-aware evaluation splits to separate demographic groups
-  \end{itemize}
+\begin{frame}
+
+	\centering
+	Thank You
 \end{frame}
 
 % ── References ────────────────────────────────────────────────

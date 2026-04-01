@@ -1,7 +1,14 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python:*)"
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(py:*)",
+      "Bash(/c/Users/Chris/AppData/Local/Programs/Python/Python312/python.exe:*)",
+      "Bash(ls:*)",
+      "Bash(tail:*)",
+      "Bash(cd C:/Users/Chris/Proj396/report && bibtex slides 2>&1)",
+      "Bash(grep:*)"
     ]
   }
 }
